@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Article for RadioScript editor</title>
+<style>
+  body { font-family: system-ui, Tahoma, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+  .bar { position: sticky; top: 0; z-index: 5; background: #0f172a; color: #fff; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .bar button { font: inherit; padding: 8px 18px; border: 0; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: 700; cursor: pointer; }
+  .bar label { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+  .bar span.msg { font-size: 14px; color: #bbf7d0; }
+  .hint { max-width: 820px; margin: 16px auto 0; padding: 0 20px; font-size: 14px; color: #475569; }
+  .paper { max-width: 820px; margin: 12px auto 40px; background: #fff; padding: 24px 32px; border-radius: 12px; line-height: 2; }
+  .paper pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; overflow-x: auto; }
+  .paper table { border-collapse: collapse; width: 100%; }
+  .paper th, .paper td { border: 1px solid #cbd5e1; padding: 6px 10px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="copy">Copy article (HTML)</button>
+  <label><input type="checkbox" id="noTables"> Convert tables to lists</label>
+  <span class="msg" id="msg"></span>
+</div>
+<p class="hint">Click the green button, open the RadioScript editor, click inside the content area and press Ctrl+V. Title: <strong>React از صفر تا متوسط — قسمت ۱: شروع مسیر، نصب و اولین Component</strong></p>
+<div class="paper"><div id="content" dir="rtl">
+<p>اگر مدتی با HTML و CSS و کمی جاوااسکریپت کار کرده باشی، احتمالاً اسم React را زیاد شنیده‌ای. در آگهی‌های استخدام، در ویدیوهای آموزشی، در بحث‌های «کدام فریم‌ورک؟» و در پروژه‌های متن‌باز.</p>
+<p>اما سؤال اصلی این است:</p>
+<p><strong>React دقیقاً چه مشکلی را حل می‌کند؟ و چرا بعد از این همه سال هنوز اولین انتخاب خیلی از تیم‌هاست؟</strong></p>
+<p>در این سری از رادیو اسکریپت قرار نیست فقط «سینتکس» حفظ کنیم. می‌خواهیم بفهمیم هر مفهوم چرا وجود دارد، چه مسئله‌ای را حل می‌کند، کجا باید ازش استفاده کنیم و کجا نه. و بعد با تمرین و پروژه آن را بسازیم.</p>
+<p>این مقاله <strong>نقطه‌ی شروع سری</strong> است. هم معرفی سری است، هم قسمت اول: از «React چیست؟» تا نصب Node.js، ساخت پروژه با Vite، شناخت ساختار پوشه‌ها و نوشتن اولین Component.</p>
+<hr>
+<h2>در این مقاله</h2>
+<ul>
+<li>۱. این سری چیست و برای کیست؟</li>
+<li>۲. نقشه‌ی راه ۱۶ قسمتی</li>
+<li>۳. پروژه‌های سری</li>
+<li>۴. ساختار فایل‌ها</li>
+<li>۵. چطور بهترین نتیجه را بگیریم؟</li>
+<li>۶. چرا React؟</li>
+<li>۷. نصب VS Code و Node.js</li>
+<li>۸. ساخت و اجرای پروژه با Vite</li>
+<li>۹. بررسی ساختار پوشه‌ها</li>
+<li>۱۰. مفهوم Component</li>
+<li>۱۱. اولین Component و JSX</li>
+<li>۱۲. import و export</li>
+<li>۱۳. ابزارهای کمکی: DevTools و ادیتور</li>
+<li>۱۴. اشتباه‌های رایج</li>
+<li>۱۵. تمرین‌ها و پروژه‌ی این قسمت</li>
+<li>۱۶. خودآزمون</li>
+<li>۱۷. جمع‌بندی</li>
+</ul>
+<hr>
+<h2>۱. این سری چیست و برای کیست؟</h2>
+<p>این سری <strong>۱۶ قسمت</strong> دارد و از صفر شروع می‌کند. هر قسمت یک مقاله‌ی کامل با مثال است، به‌علاوه‌ی تمرین و یک پروژه‌ی کوچک که خودت می‌سازی.</p>
+<p><strong>هدف:</strong> کسی که از صفر شروع می‌کند، در پایان بتواند یک اپلیکیشن React را از ابتدا تا انتها بسازد، تمیز و قابل نگهداری بنویسد و برای ادامه‌ی مسیر (فریم‌ورک‌ها، TypeScript، پروژه‌ی واقعی) آماده باشد.</p>
+<h3>پیش‌نیازها</h3>
+<ul>
+<li>HTML و CSS در حد ساخت یک صفحه‌ی ساده</li>
+<li>جاوااسکریپت پایه: متغیر (<code>let</code> و <code>const</code>)، تابع، آرایه، آبجکت، شرط و حلقه</li>
+<li>یک کامپیوتر با اینترنت و توانایی نصب نرم‌افزار</li>
+</ul>
+<p>جاوااسکریپتی که React به آن نیاز دارد (arrow function، destructuring، <code>map</code>، <code>filter</code>، ماژول‌ها، <code>async/await</code>) را <strong>دقیقاً همان‌جایی که لازم می‌شود</strong> مرور می‌کنیم. اگر هنوز با جاوااسکریپت پایه‌ای آشنا نیستی، قبل از قسمت ۲ یک دور مرور سریع انجام بده.</p>
+<h3>چک‌لیست جاوااسکریپت: آماده‌ای؟</h3>
+<p>React روی جاوااسکریپت مدرن (ES6 به بعد) ساخته شده. قبل از شروع، این قطعه کد را بخوان. اگر می‌توانی <strong>خروجی هر خط را حدس بزنی</strong>، آماده‌ای:</p>
+<pre dir="ltr"><code class="language-js">const names = [&#39;Sara&#39;, &#39;Ali&#39;, &#39;Mina&#39;]
+
+const shout = (name) =&gt; `${name.toUpperCase()}!`   // arrow function + template literal
+const shouted = names.map(shout)                    // map: a new array from an old one
+const long = names.filter((n) =&gt; n.length &gt; 3)      // filter: keep only some items
+
+const user = { name: &#39;Sara&#39;, age: 29, city: &#39;Tehran&#39; }
+const { name, age } = user                          // destructuring
+const older = { ...user, age: 30 }                  // spread: copy an object, change one field
+
+const label = age &gt;= 18 ? &#39;adult&#39; : &#39;minor&#39;         // ternary operator
+
+export { shout }                                    // ES module export
+// import { shout } from &#39;./utils.js&#39;               // ...and import in another file
+</code></pre>
+<p>جواب‌ها: <code>shouted</code> می‌شود <code>[&#39;SARA!&#39;, &#39;ALI!&#39;, &#39;MINA!&#39;]</code>، <code>long</code> می‌شود <code>[&#39;Sara&#39;, &#39;Mina&#39;]</code>، <code>name</code> برابر <code>&#39;Sara&#39;</code> است و <code>label</code> برابر <code>&#39;adult&#39;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>مفهوم</th>
+<th>کجا در React لازم می‌شود</th>
+<th>قسمت</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>const</code> و <code>let</code>، arrow function</td>
+<td>تعریف کامپوننت و هندلرها</td>
+<td>۱</td>
+</tr>
+<tr>
+<td>ماژول‌ها (<code>import</code> / <code>export</code>)</td>
+<td>هر کامپوننت در فایل خودش</td>
+<td><strong>۱ (همین مقاله)</strong></td>
+</tr>
+<tr>
+<td>template literal و عملگر سه‌تایی</td>
+<td>متن داینامیک و شرط داخل JSX</td>
+<td>۱ و ۲</td>
+</tr>
+<tr>
+<td>destructuring</td>
+<td>گرفتن props</td>
+<td>۳</td>
+</tr>
+<tr>
+<td><code>map</code> و <code>filter</code></td>
+<td>ساخت لیست‌ها</td>
+<td>۴</td>
+</tr>
+<tr>
+<td>spread (<code>...</code>)</td>
+<td>به‌روزرسانی state بدون تغییر مستقیم</td>
+<td>۶</td>
+</tr>
+<tr>
+<td><code>async</code> / <code>await</code></td>
+<td>دریافت داده</td>
+<td>۸</td>
+</tr>
+</tbody></table>
+<p>اگر دو سه مورد را نشناختی، نگران نباش؛ هر کدام را در قسمتی که لازم می‌شود دوباره توضیح می‌دهیم. فقط اگر بیشتر از نصف را نمی‌شناسی، قبل از قسمت ۲ یک مرور سریع جاوااسکریپت (مثلاً در <a href="https://javascript.info">javascript.info</a>) انجام بده.</p>
+<h3>هر قسمت چطور پیش می‌رود؟</h3>
+<table>
+<thead>
+<tr>
+<th>بخش</th>
+<th>محتوا</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>۱. مقاله</td>
+<td>توضیح کامل مفهوم، مثال‌ها، اشتباه‌های رایج</td>
+</tr>
+<tr>
+<td>۲. مثال‌ها</td>
+<td>چند مثال کوچک و اجرایی برای هر مفهوم</td>
+</tr>
+<tr>
+<td>۳. تمرین</td>
+<td>چند تمرین در سطح‌های مختلف، به‌علاوه‌ی چالش و پاسخ</td>
+</tr>
+<tr>
+<td>۴. پروژه</td>
+<td>یک پروژه‌ی کوچک که با هم‌ساخته می‌شود</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>پیشنهاد:</strong> مقاله را بخوان، ولی هم‌زمان کد بزن. اجرای مثال‌ها روی کامپیوتر خودت، نصف یادگیری است.</p>
+</blockquote>
+<hr>
+<h2>۲. نقشه‌ی راه ۱۶ قسمتی</h2>
+<blockquote>
+<p>این نقشه ممکن است در طول سری کمی تغییر کند. نسخه‌ی نهایی هر قسمت در مقاله‌ی همان قسمت آمده است.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>موضوع</th>
+<th>چیزی که می‌سازیم</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>۱</td>
+<td>شروع مسیر: چرا React، نصب، Vite، ساختار پروژه، اولین Component</td>
+<td>کارت ویزیت دیجیتال (ایستا)</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>JSX در عمق: قوانین، عبارت‌ها، Fragment، استایل‌دهی پایه</td>
+<td>صفحه‌ی لندینگ</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>Props و ترکیب کامپوننت‌ها (<code>children</code>) و «خالص بودن» کامپوننت</td>
+<td>کارت ویزیت پویا</td>
+</tr>
+<tr>
+<td>۴</td>
+<td>رندر شرطی و لیست‌ها (<code>map</code>، <code>key</code>)</td>
+<td>فهرست محصولات</td>
+</tr>
+<tr>
+<td>۵</td>
+<td>State و رویدادها (<code>useState</code>)</td>
+<td>شمارنده، لایک، تم تیره</td>
+</tr>
+<tr>
+<td>۶</td>
+<td>طراحی State: آرایه و آبجکت، «بالا بردن state»</td>
+<td><strong>پروژه‌ی میانی: لیست کارها (Todo)</strong></td>
+</tr>
+<tr>
+<td>۷</td>
+<td>فرم‌ها: Controlled، اعتبارسنجی، Form Actions</td>
+<td>فرم ثبت‌نام و تماس</td>
+</tr>
+<tr>
+<td>۸</td>
+<td>Effect و چرخه‌ی عمر: <code>useEffect</code>، پاک‌سازی، دریافت داده</td>
+<td>ساعت زنده و جست‌وجوی زنده</td>
+</tr>
+<tr>
+<td>۹</td>
+<td>Ref و DOM: <code>useRef</code>، فوکوس، اسکرول</td>
+<td>پلیر و فرم هوشمند</td>
+</tr>
+<tr>
+<td>۱۰</td>
+<td><code>useReducer</code> و Hookهای سفارشی</td>
+<td>سبد خرید</td>
+</tr>
+<tr>
+<td>۱۱</td>
+<td>Context و مدیریت state سراسری</td>
+<td>تم و کاربر لاگین‌شده</td>
+</tr>
+<tr>
+<td>۱۲</td>
+<td>مسیریابی (Routing) با React Router</td>
+<td>اپلیکیشن چندصفحه‌ای</td>
+</tr>
+<tr>
+<td>۱۳</td>
+<td>دریافت داده‌ی مدرن: <code>Suspense</code>، <code>use</code>، کتابخانه‌ی Query</td>
+<td><strong>اپ فیلم یا آب‌وهوا با API واقعی</strong></td>
+</tr>
+<tr>
+<td>۱۴</td>
+<td>استایل‌دهی، کارایی و React Compiler</td>
+<td>بهینه‌سازی اپ قسمت ۱۳</td>
+</tr>
+<tr>
+<td>۱۵</td>
+<td>TypeScript با React و تست‌نویسی مقدماتی</td>
+<td>تبدیل بخشی از پروژه به TS</td>
+</tr>
+<tr>
+<td>۱۶</td>
+<td>پروژه‌ی نهایی، دیپلوی و قدم‌های بعدی (Next.js، React Router فریم‌ورک)</td>
+<td><strong>پروژه‌ی نهایی: داشبورد یا فروشگاه</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>۳. پروژه‌های سری</h2>
+<p>سه نوع پروژه داریم:</p>
+<ol>
+<li><strong>مثال‌های هر قسمت:</strong> چندین مثال کوچک که هر کدام یک مفهوم را نشان می‌دهند.</li>
+<li><strong>پروژه‌ی خط اصلی (کارت ویزیت دیجیتال):</strong> از همین قسمت شروع می‌شود و هر قسمت چیزی به آن اضافه می‌کنیم. در قسمت ۳ داده‌هایش با props می‌آید، در قسمت ۵ حالت تیره می‌گیرد، در قسمت ۷ فرم تماس.</li>
+<li><strong>پروژه‌های مایل‌استون:</strong> لیست کارها (قسمت ۶)، اپ با API واقعی (قسمت ۱۳) و پروژه‌ی نهایی (قسمت ۱۶).</li>
+</ol>
+<hr>
+<h2>۴. ساختار فایل‌ها</h2>
+<p>کد هر قسمت در پوشه‌ی مستقل خودش است:</p>
+<pre dir="ltr"><code class="language-text">react-course/
+├── session-01/
+│   ├── article.md          ← همین مقاله
+│   ├── exercises.md        ← صورت تمرین‌ها
+│   ├── project.md          ← توضیح پروژه‌ی این قسمت
+│   └── project/            ← پروژه‌ی Vite (کد مثال‌ها، تمرین‌ها، پاسخ‌ها)
+│       └── src/
+│           ├── examples/       ← مثال‌ها
+│           ├── exercises/      ← فایل‌های شروع تمرین‌ها
+│           ├── solutions/      ← پاسخ‌ها (بعد از تلاش خودت ببین!)
+│           └── mini-project/   ← پروژه‌ی این قسمت
+├── session-02/
+└── ...
+</code></pre>
+<blockquote>
+<p><strong>کد این قسمت:</strong> مخزن سری (لینک مخزن را اینجا بگذار)</p>
+</blockquote>
+<p>برای اجرای هر قسمت:</p>
+<pre dir="ltr"><code class="language-bash">cd session-01/project
+npm install
+npm run dev
+</code></pre>
+<p>صفحه‌ی اصلی پروژه یک <strong>فهرست</strong> از همه‌ی مثال‌ها و تمرین‌های آن قسمت را نشان می‌دهد.</p>
+<hr>
+<h2>۵. چطور بهترین نتیجه را بگیریم؟</h2>
+<p>۱. <strong>کد را تایپ کن، کپی نکن.</strong> دست‌هایت باید کد را بنویسند. خطا دادن و رفع کردن، بخش اصلی یادگیری است.</p>
+<p>۲. <strong>هم‌زمان با خواندن، کد بزن.</strong> مقاله برای «ساختن» است، نه فقط خواندن. هر مثال را روی کامپیوتر خودت اجرا کن و چیزهایش را عوض کن.</p>
+<p>۳. <strong>هر تمرین را خودت شروع کن.</strong> حتی اگر نصفه ماند، تلاش را ثبت کن، بعد پاسخ را ببین و مقایسه کن.</p>
+<p>۴. <strong>خطا دشمن نیست.</strong> پیام خطای Vite و کنسول مرورگر (<code>F12</code>) را بخوان. بیشتر وقت‌ها دقیقاً می‌گوید مشکل کجاست.</p>
+<p>۵. <strong>قانون ۲۰ دقیقه:</strong> اگر ۲۰ دقیقه روی یک مشکل ماندی، سؤالت را (با کد و متن خطا) در بخش نظرات همین مقاله بپرس.</p>
+<p>۶. <strong>پروژه‌ها را شخصی‌سازی کن.</strong> کارت ویزیت را برای خودت بساز، رنگ و محتوا را عوض کن. پروژه‌ای که مال خودت است بیشتر یادت می‌ماند.</p>
+<p>۷. <strong>بعد از هر قسمت Git commit بزن</strong> (اگر Git بلدی). تاریخچه‌ی پیشرفتت را می‌بینی و هر وقت چیزی خراب شد برمی‌گردی.</p>
+<p>۸. <strong>منظم باش.</strong> هفته‌ای یک قسمت همراه با تمرین، بهتر از یک روز طولانی در ماه است.</p>
+<hr>
+<h2>۶. چرا React؟</h2>
+<h3>مشکلی که React حل می‌کند</h3>
+<p>فرض کن یک شمارنده‌ی ساده داری: دکمه‌ای که با هر کلیک، عدد را یکی زیاد می‌کند و بسته به عدد یک پیام نشان می‌دهد.</p>
+<p>با جاوااسکریپت خالص این‌طور می‌نویسیم (<strong>روش Imperative</strong>؛ یعنی «دستور بده چه کنند»):</p>
+<pre dir="ltr"><code class="language-js">let count = 0
+const label = document.getElementById(&#39;count-label&#39;)
+const message = document.getElementById(&#39;message&#39;)
+
+function render() {
+  label.textContent = count
+  if (count === 0) {
+    message.textContent = &#39;No clicks yet&#39;
+  } else if (count &lt;= 5) {
+    message.textContent = &#39;Keep going!&#39;
+  } else {
+    message.textContent = &#39;Great! More than 5 clicks 🎉&#39;
+  }
+}
+
+document.getElementById(&#39;plus&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+  count = count + 1
+  render()   // &lt;- we must remember to call this again!
+})
+</code></pre>
+<p>مشکل‌ها:</p>
+<ul>
+<li>باید <strong>خودمان</strong> عنصرها را پیدا کنیم (<code>getElementById</code>).</li>
+<li>باید <strong>خودمان</strong> بگوییم کجا و چطور عوض شوند (<code>textContent</code>).</li>
+<li>اگر یک بار فراموش کنیم <code>render()</code> را صدا بزنیم، صفحه و داده ناهماهنگ می‌شوند.</li>
+<li>هرچه برنامه بزرگ‌تر شود، ردیابی «کدام قسمت صفحه را کدام کد عوض کرد؟» دردسرسازتر می‌شود.</li>
+</ul>
+<p>همین شمارنده با React (<strong>روش Declarative</strong>؛ یعنی «توصیف کن چه شکلی باشد»):</p>
+<pre dir="ltr"><code class="language-jsx">function Counter() {
+  const [count, setCount] = useState(0)
+
+  return (
+    &lt;div&gt;
+      &lt;div&gt;{count}&lt;/div&gt;
+      &lt;p&gt;{messageFor(count)}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre>
+<p>اینجا <strong>هیچ‌جا</strong> نمی‌گوییم «این المان را پیدا کن و متنش را عوض کن». فقط می‌گوییم: «به ازای این <code>count</code>، صفحه این شکلی است.» هر وقت <code>count</code> عوض شود، React خودش تفاوت را حساب می‌کند و فقط همان بخش از صفحه را به‌روز می‌کند.</p>
+<blockquote>
+<p><strong>فعلاً <code>useState</code> را نفهمیدی؟ مشکلی نیست!</strong> قسمت ۵ کامل توضیح می‌دهیم. فقط به <strong>شکل</strong> کد دقت کن.
+هر دو نسخه در پوشه‌ی پروژه هستند. مثال ۷ را باز کن.</p>
+</blockquote>
+<h3>فرمول اصلی React</h3>
+<pre dir="ltr"><code class="language-text">UI = f(state)
+</code></pre>
+<p>رابط کاربری، <strong>تابعی از داده‌هاست</strong>. داده را عوض کن، صفحه خودش درست می‌شود.</p>
+<h3>سه ایده‌ی اصلی React</h3>
+<p>۱. <strong>Component-based:</strong> صفحه را به تکه‌های کوچک، مستقل و قابل استفاده‌ی دوباره می‌شکنیم.
+۲. <strong>Declarative:</strong> توصیف می‌کنیم صفحه چه شکلی باشد، نه «چطور» به آن برسیم.
+۳. <strong>یک‌طرفه بودن جریان داده:</strong> داده از بالا (والد) به پایین (فرزند) می‌آید؛ رفتار برنامه قابل پیش‌بینی می‌ماند.</p>
+<h3>React کتابخانه است، نه فریم‌ورک</h3>
+<p>React خودش فقط یک کار می‌کند: <strong>ساخت رابط کاربری</strong>. چیزهایی مثل مسیریابی، دریافت داده، فرم‌ها و بیلد را به اکوسیستم می‌سپارد. این یعنی آزادی بیشتر، ولی باید انتخاب کنی.</p>
+<h3>وضعیت React در سال ۱۴۰۵ (۲۰۲۶)</h3>
+<ul>
+<li><strong>آخرین نسخه: React 19.3</strong> (۹ سپتامبر ۲۰۲۶). تازه‌ترین امکانات آن <code>&lt;ViewTransition&gt;</code> برای انیمیشن‌های مرحله‌ای و Fragment Ref هستند که حالا پایدار شده‌اند.</li>
+<li>از فوریه‌ی ۲۰۲۶، React زیر نظر <strong>React Foundation</strong> و وابسته به Linux Foundation اداره می‌شود.</li>
+<li><strong>React Compiler</strong> رسمی است و memoization (بهینه‌سازی دستی با <code>useMemo</code> و <code>useCallback</code>) را خودکار انجام می‌دهد. در قسمت ۱۴ به آن می‌رسیم.</li>
+<li>مستندات رسمی برای <strong>ساخت اپ جدید پیشنهاد می‌کند از یک فریم‌ورک</strong> استفاده کنی: Next.js، React Router یا Expo. ولی برای <strong>یادگیری مفاهیم پایه</strong>، ساخت اپ از صفر با Vite هنوز بهترین راه است. چون هیچ چیز «جادویی» پشت صحنه نیست.</li>
+</ul>
+<blockquote>
+<p><strong>چرا ما با Vite شروع می‌کنیم؟</strong> وقتی مفاهیم پایه را بدون سرور و بدون قراردادهای فریم‌ورک یاد بگیری، رفتن به Next.js یا React Router بعداً فقط «یاد گرفتن چند قرارداد جدید» است. قسمت ۱۶ این مسیر را نشان می‌دهد.</p>
+</blockquote>
+<blockquote>
+<p><strong>Create React App (CRA)</strong> که سال‌ها ابزار استاندارد بود، دیگر توصیه نمی‌شود. اگر در آموزش‌های قدیمی دیدی <code>npx create-react-app</code>، از آن‌ها عبور کن و به‌جایش از Vite استفاده کن.</p>
+</blockquote>
+<h3>React در دنیای واقعی: کجا استفاده می‌شود؟</h3>
+<p>React فقط برای «سایت‌های کوچک» نیست. چند جای رایجی که به آن می‌رسی:</p>
+<ul>
+<li><strong>وب‌اپلیکیشن‌های تعاملی:</strong> داشبورد، پنل مدیریت، فروشگاه آنلاین، ابزارهای ویرایش و هر برنامه‌ای که داده‌اش زیاد عوض می‌شود.</li>
+<li><strong>سایت‌ها و اپ‌های full-stack:</strong> React با فریم‌ورک‌هایی مثل <strong>Next.js</strong> و <strong>React Router</strong> ترکیب می‌شود. مستندات رسمی React هم همین فریم‌ورک‌ها را برای شروع پروژه‌ی جدید پیشنهاد می‌کند.</li>
+<li><strong>اپ‌های موبایل:</strong> با <strong>React Native</strong> و <strong>Expo</strong> همان مفاهیم (کامپوننت، props، state) برای ساخت اپ اندروید و iOS هم کار می‌کنند.</li>
+<li><strong>کتابخانه‌های UI و Design System:</strong> خیلی از تیم‌ها مجموعه‌ی کامپوننت‌های مشترکشان را با React می‌سازند.</li>
+</ul>
+<p>یعنی چیزی که در این سری یاد می‌گیری <strong>یک بار یادگیری، چند جا کاربرد</strong> است. مفاهیم قسمت‌های اول (کامپوننت، JSX، props، state) در همه‌ی این مسیرها یکی‌اند.</p>
+<blockquote>
+<p>در یک تیم واقعی، کار روزمره‌ی توسعه‌دهنده‌ی React معمولاً این است: خواندن کامپوننت‌های موجود، ساخت کامپوننت جدید، اتصال آن به داده و رفع باگ. همین‌ها را قدم‌به‌قدم تمرین می‌کنیم.</p>
+</blockquote>
+<h3>چه زمانی React لازم نیست؟</h3>
+<p>برای یک صفحه‌ی ساده یا وبلاگ ایستا، HTML و CSS کافی است. React وقتی ارزش دارد که <strong>رابط کاربری تعاملی و پیچیده</strong> داری: داده‌ای که زیاد عوض می‌شود، بخش‌هایی که باید در جاهای مختلف تکرار شوند و تیمی که باید هم‌زمان روی کد کار کند.</p>
+<hr>
+<h2>۷. نصب ابزارها: VS Code و Node.js</h2>
+<h3>نصب VS Code</h3>
+<p>ادیتور پیشنهادی ما <strong>Visual Studio Code</strong> است؛ رایگان، سبک و پر از افزونه.</p>
+<ol>
+<li>از <a href="https://code.visualstudio.com">code.visualstudio.com</a> نسخه‌ی مناسب سیستم‌عاملت را دانلود و نصب کن.</li>
+<li>در ویندوز، موقع نصب گزینه‌های «Add to PATH» و «Open with Code» را فعال بگذار. این کار بعداً باز کردن پروژه با دستور <code>code .</code> را ممکن می‌کند.</li>
+<li>VS Code را باز کن و با <code>File → Open Folder</code> پوشه‌ی پروژه را انتخاب کن (نه یک فایل تکی).</li>
+<li>ترمینال داخلی را با <code>Ctrl + `</code> باز کن. همه‌ی دستورهای <code>npm</code> را همان‌جا می‌زنیم.</li>
+<li><strong>تنظیم مهم:</strong> <code>Format On Save</code> را روشن کن (در Settings جست‌وجو کن <code>format on save</code>) تا کد با هر ذخیره مرتب شود. افزونه‌هایش در بخش ۱۳ آمده‌اند.</li>
+</ol>
+<blockquote>
+<p><strong>ادیتور دیگری داری؟</strong> مشکلی نیست؛ هر ادیتوری کار می‌کند. فقط مثال‌های ما با VS Code نمایش داده می‌شوند.</p>
+</blockquote>
+<h3>نصب Node.js</h3>
+<p>برای اجرای ابزارهای React (Vite، npm و ...) <strong>Node.js</strong> لازم داریم. Node فقط ابزار توسعه است؛ کد React نهایی در مرورگر اجرا می‌شود.</p>
+<p><strong>نسخه‌ی لازم:</strong> Vite 8 به <strong>Node.js نسخه‌ی 20.19 یا بالاتر</strong> (یا 22.12 یا بالاتر) نیاز دارد. ساده‌ترین کار: <strong>آخرین نسخه‌ی LTS</strong> را نصب کن.</p>
+<h3>مراحل</h3>
+<ol>
+<li>به <a href="https://nodejs.org">nodejs.org</a> برو و نسخه‌ی <strong>LTS</strong> را دانلود کن.</li>
+<li>نصب‌کننده را اجرا کن (گزینه‌های پیش‌فرض خوب هستند).</li>
+<li>یک ترمینال تازه باز کن (PowerShell در ویندوز، Terminal در مک و لینوکس).</li>
+<li>نسخه‌ها را بررسی کن:</li>
+</ol>
+<pre dir="ltr"><code class="language-bash">node -v
+npm -v
+</code></pre>
+<p>باید چیزی شبیه این ببینی:</p>
+<pre dir="ltr"><code class="language-text">v24.18.0
+11.16.0
+</code></pre>
+<blockquote>
+<p><strong>اگر <code>node</code> شناخته نشد:</strong> ترمینال را ببند و دوباره باز کن. اگر باز هم شناخته نشد، کامپیوتر را یک بار ری‌استارت کن تا PATH به‌روز شود.</p>
+</blockquote>
+<blockquote>
+<p><strong>نکته‌ی حرفه‌ای:</strong> اگر چند پروژه با نسخه‌های مختلف Node داری، بعداً ابزارهایی مثل <code>nvm</code> یا <code>fnm</code> را نصب کن. فعلاً لازم نیست.</p>
+</blockquote>
+<h3>npm چیست؟</h3>
+<p><code>npm</code> مدیر بسته‌های Node است. وقتی بنویسی <code>npm install</code>، کتابخانه‌های مورد نیاز پروژه (مثل React) از اینترنت دانلود و داخل پوشه‌ی <code>node_modules</code> ذخیره می‌شوند.</p>
+<hr>
+<h2>۸. ساخت و اجرای پروژه با Vite</h2>
+<p><strong>Vite</strong> (بخوان «ویت»؛ فرانسوی یعنی «سریع») ابزاری است که کد ما را در حین توسعه سریع به مرورگر می‌رساند و برای انتشار نهایی بسته‌بندی می‌کند.</p>
+<h3>ساخت پروژه</h3>
+<pre dir="ltr"><code class="language-bash">npm create vite@latest my-react-app -- --template react
+</code></pre>
+<p>اگر بدون <code>--template</code> بنویسی، Vite چند سؤال تعاملی می‌پرسد (نام پروژه، فریم‌ورک، نوع زبان). ما در این قسمت <strong>React</strong> با <strong>JavaScript</strong> را انتخاب می‌کنیم (TypeScript را قسمت ۱۵ می‌آوریم).</p>
+<p>بعد وارد پوشه شو، وابستگی‌ها را نصب کن و اجرا کن:</p>
+<pre dir="ltr"><code class="language-bash">cd my-react-app
+npm install
+npm run dev
+</code></pre>
+<p>خروجی شبیه این است:</p>
+<pre dir="ltr"><code class="language-text">  VITE v8.4.4  ready in 197 ms
+
+  ➜  Local:   http://localhost:5173/
+</code></pre>
+<p>آدرس <code>http://localhost:5173</code> را در مرورگر باز کن. صفحه‌ی خوش‌آمدگویی Vite و یک دکمه‌ی شمارنده را می‌بینی.</p>
+<h3>فایل <code>App.jsx</code> را عوض کن!</h3>
+<p>فایل <code>src/App.jsx</code> را باز کن، محتوایش را پاک کن و بنویس:</p>
+<pre dir="ltr"><code class="language-jsx">export default function App() {
+  return &lt;h1&gt;Hello React!&lt;/h1&gt;
+}
+</code></pre>
+<p>فایل را ذخیره کن. <strong>بدون رفرش کردن صفحه</strong>، تغییر روی مرورگر دیده می‌شود. به این قابلیت <strong>HMR</strong> (Hot Module Replacement) می‌گویند.</p>
+<h3>دستورهای <code>package.json</code></h3>
+<table>
+<thead>
+<tr>
+<th>دستور</th>
+<th>کار</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm run dev</code></td>
+<td>اجرای سرور توسعه (برای کدنویسی روزمره)</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>ساخت نسخه‌ی نهایی بهینه در پوشه‌ی <code>dist</code></td>
+</tr>
+<tr>
+<td><code>npm run preview</code></td>
+<td>اجرای محلی نسخه‌ی <code>dist</code> برای تست</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>بررسی خودکار کد با ابزار Oxlint</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>برای متوقف کردن سرور:</strong> در ترمینال <code>Ctrl + C</code> را بزن.</p>
+</blockquote>
+<hr>
+<h2>۹. بررسی ساختار پوشه‌ها</h2>
+<p>پروژه‌ی تازه‌ساخته‌ی Vite این شکل را دارد:</p>
+<pre dir="ltr"><code class="language-text">my-react-app/
+├── node_modules/        ← کتابخانه‌های نصب‌شده (دست نزن، در Git نمی‌گذاریم)
+├── public/              ← فایل‌های ایستا (favicon و ...)
+├── src/                 ← «کد ما» اینجاست
+│   ├── assets/          ← تصویرها و فایل‌هایی که import می‌کنیم
+│   ├── App.jsx          ← کامپوننت اصلی
+│   ├── App.css
+│   ├── index.css        ← استایل‌های سراسری
+│   └── main.jsx         ← نقطه‌ی شروع برنامه
+├── .gitignore
+├── .oxlintrc.json       ← تنظیمات lint
+├── index.html           ← تنها صفحه‌ی HTML برنامه
+├── package.json         ← مشخصات پروژه، دستورها و وابستگی‌ها
+├── README.md
+└── vite.config.js       ← تنظیمات Vite
+</code></pre>
+<blockquote>
+<p>قالب‌های Vite ممکن است در نسخه‌های مختلف کمی تفاوت داشته باشند؛ این ساختار، قالب فعلی <code>react</code> است.</p>
+</blockquote>
+<h3><code>index.html</code>: تنها صفحه‌ی HTML</h3>
+<pre dir="ltr"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;title&gt;my-react-app&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;root&quot;&gt;&lt;/div&gt;
+    &lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>دو خط مهم:</p>
+<ul>
+<li><code>&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;</code>: یک <strong>جعبه‌ی خالی</strong>. React تمام رابط کاربری را داخل همین جعبه می‌سازد.</li>
+<li><code>&lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;</code>: کد جاوااسکریپتی که برنامه را شروع می‌کند.</li>
+</ul>
+<blockquote>
+<p><strong>برای فارسی‌زبان‌ها:</strong> در <code>index.html</code> مقدار <code>lang=&quot;fa&quot;</code> و <code>dir=&quot;rtl&quot;</code> را روی تگ <code>&lt;html&gt;</code> بگذار تا صفحه راست‌به‌چپ شود.</p>
+</blockquote>
+<h3><code>src/main.jsx</code>: نقطه‌ی شروع</h3>
+<pre dir="ltr"><code class="language-jsx">import { StrictMode } from &#39;react&#39;
+import { createRoot } from &#39;react-dom/client&#39;
+import &#39;./index.css&#39;
+import App from &#39;./App.jsx&#39;
+
+createRoot(document.getElementById(&#39;root&#39;)).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;,
+)
+</code></pre>
+<p>خط‌به‌خط:</p>
+<ul>
+<li><code>createRoot(document.getElementById(&#39;root&#39;))</code> ← به React می‌گوید «جعبه‌ی <code>root</code> را مال خودت بدان».</li>
+<li><code>.render(&lt;App /&gt;)</code> ← کامپوننت <code>App</code> را داخل آن جعبه نمایش بده.</li>
+<li><code>&lt;StrictMode&gt;</code> ← در زمان <strong>توسعه</strong> چند بررسی اضافه انجام می‌دهد؛ مثلاً هر کامپوننت را دو بار رندر می‌کند تا اشتباه‌های پنهان را رو کند. در نسخه‌ی نهایی اثری ندارد.</li>
+<li><code>import &#39;./index.css&#39;</code> ← Vite اجازه می‌دهد CSS را مستقیم import کنیم.</li>
+</ul>
+<h3><code>src/App.jsx</code>: کامپوننت اصلی</h3>
+<p>ریشه‌ی «درخت کامپوننت‌ها». هر چیزی که روی صفحه می‌بینی، از اینجا شروع می‌شود. قالب پیش‌فرض یک شمارنده با <code>useState</code> دارد. نگران آن نباش، آن را پاک می‌کنیم.</p>
+<h3><code>package.json</code></h3>
+<pre dir="ltr"><code class="language-json">{
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;vite&quot;,
+    &quot;build&quot;: &quot;vite build&quot;,
+    &quot;lint&quot;: &quot;oxlint&quot;,
+    &quot;preview&quot;: &quot;vite preview&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;react&quot;: &quot;^19.3.1&quot;,
+    &quot;react-dom&quot;: &quot;^19.3.1&quot;
+  }
+}
+</code></pre>
+<ul>
+<li><code>dependencies</code>: کتابخانه‌هایی که برنامه‌ی نهایی به آن‌ها نیاز دارد. <code>react</code> هسته است و <code>react-dom</code> آن را به مرورگر وصل می‌کند.</li>
+<li><code>devDependencies</code> (بقیه‌ی فایل): ابزارهایی که فقط موقع توسعه لازم‌اند (Vite، Oxlint).</li>
+<li><code>^19.3.1</code> یعنی «نسخه‌ی ۱۹.۳.۱ یا هر نسخه‌ی تازه‌تر ۱۹.x».</li>
+</ul>
+<h3>بقیه‌ی فایل‌ها</h3>
+<ul>
+<li><strong><code>vite.config.js</code></strong>: تنظیمات Vite. فعلاً فقط افزونه‌ی React را فعال کرده.</li>
+<li><strong><code>.oxlintrc.json</code></strong>: قوانین lint. مثلاً قانون Hookها را کنترل می‌کند.</li>
+<li><strong><code>public/</code></strong>: فایل‌هایی که همان‌طور که هستند سرو می‌شوند (مثلاً <code>/avatar.svg</code>).</li>
+<li><strong><code>src/assets/</code></strong>: فایل‌هایی که داخل کد import می‌کنیم؛ Vite آن‌ها را بهینه می‌کند.</li>
+<li><strong><code>.gitignore</code></strong>: به Git می‌گوید <code>node_modules</code> و <code>dist</code> را نادیده بگیرد.</li>
+</ul>
+<h3>جریان اجرای برنامه</h3>
+<pre dir="ltr"><code class="language-text">مرورگر index.html را باز می‌کند
+        ↓
+&lt;script&gt; فایل main.jsx را اجرا می‌کند
+        ↓
+createRoot روی &lt;div id=&quot;root&quot;&gt; سوار می‌شود
+        ↓
+&lt;App /&gt; رندر می‌شود، و App کامپوننت‌های دیگر را رندر می‌کند
+        ↓
+صفحه‌ای که می‌بینی
+</code></pre>
+<blockquote>
+<p><strong>این نقشه را حفظ کن.</strong> هر وقت چیزی درست کار نکرد، از همین مسیر برگرد.</p>
+</blockquote>
+<hr>
+<h2>۱۰. مفهوم Component</h2>
+<p><strong>Component</strong> (کامپوننت) یک <strong>تکه‌ی مستقل و قابل استفاده‌ی دوباره</strong> از رابط کاربری است. در React، کامپوننت یک <strong>تابع جاوااسکریپت</strong> است که توصیف رابط (JSX) را برمی‌گرداند.</p>
+<p>مثال‌هایی از کامپوننت در یک سایت واقعی:</p>
+<ul>
+<li><code>Navbar</code> (نوار بالا)</li>
+<li><code>ProductCard</code> (کارت یک محصول)</li>
+<li><code>SearchBox</code> (جعبه‌ی جست‌وجو)</li>
+<li><code>Footer</code> (پایین صفحه)</li>
+</ul>
+<h3>چرا کامپوننت؟</h3>
+<table>
+<thead>
+<tr>
+<th>بدون کامپوننت</th>
+<th>با کامپوننت</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>کد HTML تکراری در جاهای مختلف</td>
+<td>یک بار می‌نویسیم، هرجا لازم بود استفاده می‌کنیم</td>
+</tr>
+<tr>
+<td>تغییر کوچک = ویرایش در ده جا</td>
+<td>تغییر در یک جا، همه‌جا به‌روز می‌شود</td>
+</tr>
+<tr>
+<td>فایل‌های بزرگ و درهم</td>
+<td>فایل‌های کوچک با یک مسئولیت</td>
+</tr>
+<tr>
+<td>تست و فهم سخت</td>
+<td>هر تکه جدا قابل فهم است</td>
+</tr>
+</tbody></table>
+<h3>صفحه = درخت کامپوننت‌ها</h3>
+<pre dir="ltr"><code class="language-text">App
+├── Header
+│    ├── Logo
+│    └── Menu
+├── Article
+│    ├── Title
+│    └── Content
+└── Footer
+</code></pre>
+<p>کامپوننت‌ها داخل هم قرار می‌گیرند و <strong>یک درخت</strong> می‌سازند. ریشه‌ی درخت <code>App</code> است. این ساختار برای بقیه‌ی سری بسیار مهم است؛ props و state و context همه روی همین درخت معنا پیدا می‌کنند.</p>
+<h3>تفکر کامپوننتی</h3>
+<p>وقتی طرح یک صفحه را می‌بینی، قبل از کدنویسی از خودت بپرس:</p>
+<p>۱. <strong>کجا خط بکشم؟</strong> هر تکه‌ای که اسم مستقل دارد (Header، Card، ...) یک کامپوننت است.
+۲. <strong>چه چیزی تکرار می‌شود؟</strong> هر چیز تکراری، کاندیدای کامپوننت است.
+۳. <strong>هر کامپوننت یک کار دارد؟</strong> اگر کامپوننتی چند کار می‌کند، به قسمت‌های کوچک‌تر بشکنش.</p>
+<hr>
+<h2>۱۱. اولین Component و JSX</h2>
+<h3>تعریف کامپوننت</h3>
+<pre dir="ltr"><code class="language-jsx">function Greeting() {
+  return &lt;h2&gt;Hello!&lt;/h2&gt;
+}
+</code></pre>
+<p>سه قانون:</p>
+<p>۱. <strong>تابع است</strong>: با <code>function</code> یا arrow function.
+۲. <strong>اسمش با حرف بزرگ شروع می‌شود</strong>: <code>Greeting</code> درست، <code>greeting</code> غلط. این‌طور React تشخیص می‌دهد این کامپوننت است، نه تگ HTML.
+۳. <strong>خروجی (JSX) برمی‌گرداند</strong>: چیزی شبیه HTML.</p>
+<h3>استفاده از کامپوننت</h3>
+<p>مثل یک تگ HTML، اما با حرف بزرگ:</p>
+<pre dir="ltr"><code class="language-jsx">export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Greeting /&gt;
+      &lt;Greeting /&gt;
+      &lt;Greeting /&gt;
+    &lt;/&gt;
+  )
+}
+</code></pre>
+<p>سه بار نوشتیم، سه نسخه‌ی مستقل ساخته شد.</p>
+<h3>JSX چیست؟</h3>
+<p><strong>JSX</strong> ظاهری شبیه HTML دارد ولی در اصل <strong>جاوااسکریپت</strong> است. ابزار بیلد (Vite) آن را قبل از اجرا به جاوااسکریپت معمولی تبدیل می‌کند. پس این:</p>
+<pre dir="ltr"><code class="language-jsx">&lt;h1 className=&quot;title&quot;&gt;Hello&lt;/h1&gt;
+</code></pre>
+<p>به‌طور خلاصه یعنی «یک عنصر <code>h1</code> با کلاس <code>title</code> و متن <code>Hello</code>».</p>
+<h3>قوانین JSX (نسخه‌ی خلاصه؛ قسمت ۲ عمیق‌تر)</h3>
+<p><strong>۱. فقط یک ریشه.</strong> اگر چند عنصر کنار هم داری، داخل یک عنصر یا Fragment (<code>&lt;&gt; ... &lt;/&gt;</code>) بگذار:</p>
+<pre dir="ltr"><code class="language-jsx">// ❌ wrong
+return (
+  &lt;h1&gt;Title&lt;/h1&gt;
+  &lt;p&gt;Text&lt;/p&gt;
+)
+
+// ✅ correct
+return (
+  &lt;&gt;
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;p&gt;Text&lt;/p&gt;
+  &lt;/&gt;
+)
+</code></pre>
+<p><strong>۲. همه‌ی تگ‌ها بسته شوند</strong> (حتی <code>img</code>، <code>input</code>، <code>br</code>):</p>
+<pre dir="ltr"><code class="language-jsx">&lt;img src=&quot;/avatar.svg&quot; alt=&quot;&quot; /&gt;
+&lt;input /&gt;
+&lt;br /&gt;
+</code></pre>
+<p><strong>۳. <code>class</code> نه، <code>className</code>:</strong> چون <code>class</code> در جاوااسکریپت کلمه‌ی رزرو است.</p>
+<pre dir="ltr"><code class="language-jsx">&lt;div className=&quot;box&quot;&gt;...&lt;/div&gt;
+</code></pre>
+<p><strong>۴. اتریبیوت‌ها camelCase:</strong> <code>tabindex</code> ← <code>tabIndex</code>، <code>for</code> ← <code>htmlFor</code>، <code>onclick</code> ← <code>onClick</code>.</p>
+<p><strong>۵. کامنت داخل JSX:</strong></p>
+<pre dir="ltr"><code class="language-jsx">{/* This is a comment */}
+</code></pre>
+<p><strong>۶. اسم کامپوننت با حرف بزرگ.</strong></p>
+<h3>جاوااسکریپت داخل JSX با <code>{ }</code></h3>
+<p>با آکولاد می‌توانی <strong>هر عبارت جاوااسکریپتی</strong> بنویسی:</p>
+<pre dir="ltr"><code class="language-jsx">const userName = &#39;Alex&#39;
+
+function Welcome() {
+  return (
+    &lt;&gt;
+      &lt;p&gt;Hello {userName}!&lt;/p&gt;
+      &lt;p&gt;2 + 3 = {2 + 3}&lt;/p&gt;
+      &lt;p&gt;{userName.length &gt; 3 ? &#39;Long name&#39; : &#39;Short name&#39;}&lt;/p&gt;
+    &lt;/&gt;
+  )
+}
+</code></pre>
+<p><strong>استایل inline، دو آکولاد!</strong></p>
+<pre dir="ltr"><code class="language-jsx">&lt;p style={{ color: &#39;crimson&#39;, padding: 8 }}&gt;Red text&lt;/p&gt;
+</code></pre>
+<p>آکولاد بیرونی یعنی «وارد دنیای جاوااسکریپت می‌شوم» و آکولاد داخلی یک <strong>آبجکت</strong> جاوااسکریپت است. این یک سردرگمی خیلی رایج است.</p>
+<h3>JSX زیر کاپوت</h3>
+<p>مرورگر JSX را <strong>نمی‌فهمد</strong>. اگر <code>&lt;h1&gt;</code> را مستقیم داخل یک فایل جاوااسکریپت معمولی بنویسی، خطا می‌گیری. کار Vite (با افزونه‌ی React) این است که JSX را قبل از رسیدن به مرورگر به <strong>فراخوانی تابع</strong> تبدیل کند.</p>
+<pre dir="ltr"><code class="language-jsx">// What you write
+&lt;h1 className=&quot;title&quot;&gt;Hello&lt;/h1&gt;
+
+// Roughly what React receives (simplified)
+createElement(&#39;h1&#39;, { className: &#39;title&#39; }, &#39;Hello&#39;)
+</code></pre>
+<p>در نسخه‌های جدید React (از ۱۷ به بعد) Vite به‌جای <code>createElement</code> از تابع بهینه‌تری به نام <code>jsx()</code> استفاده می‌کند. ایده یکی است و اسمش مهم نیست؛ مهم این است که <strong>JSX فقط یک شکل خوانا برای صدا زدن تابع است</strong>. به همین خاطر هم لازم نیست در بالای فایل <code>import React</code> بنویسی.</p>
+<p>این یک نکته، دلیل بیشتر قوانین JSX را روشن می‌کند:</p>
+<table>
+<thead>
+<tr>
+<th>قانون JSX</th>
+<th>دلیلش</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>فقط یک ریشه</td>
+<td>تابع فقط <strong>یک مقدار</strong> برمی‌گرداند؛ دو عنصر یعنی دو مقدار</td>
+</tr>
+<tr>
+<td><code>className</code> به‌جای <code>class</code></td>
+<td>اتریبیوت‌ها به یک <strong>آبجکت جاوااسکریپت</strong> تبدیل می‌شوند و <code>class</code> کلمه‌ی رزرو است</td>
+</tr>
+<tr>
+<td>اسم کامپوننت با حرف بزرگ</td>
+<td><code>&lt;Greeting /&gt;</code> یعنی «متغیری به اسم Greeting» و <code>&lt;greeting /&gt;</code> یعنی «تگ HTML به اسم greeting» (یک <strong>رشته</strong>)</td>
+</tr>
+<tr>
+<td>آکولاد <code>{ }</code> برای عبارت</td>
+<td>چیزی که داخل آن می‌گذاریم یک <strong>آرگومان تابع</strong> می‌شود و فقط عبارت (expression) می‌تواند آرگومان باشد، نه دستور (statement)</td>
+</tr>
+<tr>
+<td>تگ‌ها باید بسته شوند</td>
+<td>در غیر این صورت معلوم نیست آرگومان‌های تابع کجا تمام می‌شوند</td>
+</tr>
+</tbody></table>
+<p><strong>خودت ببین:</strong> مثال ۱۰ پروژه همین کار را نشان می‌دهد. یک کامپوننت با JSX و یک کامپوننت با <code>createElement</code> دقیقاً یک خروجی دارند.</p>
+<h3>استایل‌دهی: سه راه</h3>
+<p>کامپوننت بدون ظاهر کامل نیست. در React سه راه ساده برای استایل داریم:</p>
+<pre dir="ltr"><code class="language-jsx">import &#39;./card.css&#39;                        // 1) a global CSS file
+import styles from &#39;./Card.module.css&#39;     // 2) a CSS Module
+
+&lt;div className=&quot;card&quot;&gt;...&lt;/div&gt;            // 1) normal class name
+&lt;div className={styles.card}&gt;...&lt;/div&gt;     // 2) class name from the module
+&lt;div style={{ padding: 12 }}&gt;...&lt;/div&gt;     // 3) inline style object
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>راه</th>
+<th>مزیت</th>
+<th>محدودیت</th>
+<th>کجا استفاده کنیم؟</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>۱. فایل CSS معمولی</strong></td>
+<td>آشنا و ساده</td>
+<td>نام کلاس‌ها <strong>سراسری</strong> است و ممکن است با هم تداخل کنند</td>
+<td>استایل‌های عمومی و کوچک</td>
+</tr>
+<tr>
+<td><strong>۲. CSS Module</strong> (<code>*.module.css</code>)</td>
+<td>نام کلاس‌ها خودکار یکتا می‌شود؛ تداخل ندارد</td>
+<td>کمی تایپ بیشتر (<code>styles.card</code>)</td>
+<td>استایل مخصوص یک کامپوننت (انتخاب پیش‌فرض ما)</td>
+</tr>
+<tr>
+<td><strong>۳. inline style</strong></td>
+<td>سریع برای یک تغییر کوچک</td>
+<td>بدون hover و media query؛ شلوغ می‌شود</td>
+<td>یک مقدار داینامیک یا تغییر یک‌باره</td>
+</tr>
+</tbody></table>
+<p>نکته‌های مهم:</p>
+<ul>
+<li>در <code>style={{ }}</code> اسم ویژگی‌ها <strong>camelCase</strong> است: <code>font-size</code> می‌شود <code>fontSize</code>.</li>
+<li>Vite پشتیبانی از CSS Module را <strong>بدون هیچ تنظیمی</strong> دارد؛ فقط اسم فایل باید به <code>.module.css</code> ختم شود.</li>
+<li>ابزارهایی مثل Tailwind هم هستند. در قسمت ۱۴ سراغشان می‌رویم؛ سه راه بالا همه‌جا کار می‌کنند و باید اول یادشان بگیری.</li>
+</ul>
+<p>مثال ۱۱ پروژه هر سه راه را کنار هم نشان می‌دهد. در DevTools اسم کلاس CSS Module را ببین (به‌صورت خودکار تغییر کرده).</p>
+<h3>کامپوننت‌های تو در تو</h3>
+<pre dir="ltr"><code class="language-jsx">function Logo() {
+  return &lt;strong&gt;⚛️ RadioScript&lt;/strong&gt;
+}
+
+function Header() {
+  return (
+    &lt;header&gt;
+      &lt;Logo /&gt;
+      &lt;span&gt;Learn React from zero&lt;/span&gt;
+    &lt;/header&gt;
+  )
+}
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;Header /&gt;
+      &lt;main&gt;...&lt;/main&gt;
+    &lt;/&gt;
+  )
+}
+</code></pre>
+<blockquote>
+<p><strong>«خالص بودن» (Purity):</strong> کامپوننت باید مثل یک <strong>فرمول ریاضی</strong> باشد: ورودی یکسان، خروجی یکسان. کارهایی مثل <code>new Date()</code> یا <code>Math.random()</code> در بدنه‌ی رندر، خروجی را ناپایدار می‌کنند. ابزار lint پروژه هم همین را هشدار می‌دهد. قسمت ۳ این بحث را باز می‌کنیم.</p>
+</blockquote>
+<h3>محدودیت: همه‌ی کپی‌ها مثل هم‌اند</h3>
+<p>وقتی یک کامپوننت را سه بار استفاده کنیم، سه کپی <strong>دقیقاً یکسان</strong> می‌گیریم. اگر بخواهیم هر کارت اسم و امتیاز خودش را داشته باشد چه؟ جواب: <strong>props</strong>، موضوع قسمت بعد. 🎯</p>
+<hr>
+<h2>۱۲. import و export</h2>
+<p>هر کامپوننت معمولاً در <strong>فایل خودش</strong> است. برای استفاده، باید آن را <strong>export</strong> و در جای دیگر <strong>import</strong> کنیم.</p>
+<h3>export default</h3>
+<p>هر فایل <strong>یک</strong> export پیش‌فرض دارد. موقع import بدون آکولاد و با هر اسمی:</p>
+<pre dir="ltr"><code class="language-jsx">// Badge.jsx
+export default function Badge() {
+  return &lt;span className=&quot;badge&quot;&gt;New&lt;/span&gt;
+}
+
+// App.jsx
+import Badge from &#39;./Badge.jsx&#39;
+</code></pre>
+<h3>named export</h3>
+<p>یک فایل می‌تواند چند export اسم‌دار داشته باشد. موقع import، اسم دقیق را داخل آکولاد می‌نویسیم:</p>
+<pre dir="ltr"><code class="language-jsx">// parts.jsx
+export function Title() { /* ... */ }
+export function Note() { /* ... */ }
+
+// App.jsx
+import { Title, Note } from &#39;./parts.jsx&#39;
+</code></pre>
+<h3>کدام را استفاده کنیم؟</h3>
+<p>قاعده‌ی سرانگشتی در این سری: <strong>هر فایل یک کامپوننت اصلی دارد و با <code>export default</code> صادر می‌شود.</strong> اسم فایل هم با اسم کامپوننت یکی است (<code>ProfileCard.jsx</code>).</p>
+<blockquote>
+<p><strong>اشتباه رایج:</strong> فراموش کردن <code>export</code>، یا فراموش کردن مسیر نسبی (<code>./</code>) در import. اگر Vite گفت «Failed to resolve import»، مسیر و اسم فایل را دقیق بررسی کن.</p>
+</blockquote>
+<hr>
+<h2>۱۳. ابزارهای کمکی: DevTools و ادیتور</h2>
+<h3>React Developer Tools</h3>
+<p>افزونه‌ی مرورگر که <strong>درخت کامپوننت‌ها</strong> را نشان می‌دهد. در Chrome، Edge یا Firefox نصبش کن (در <a href="https://react.dev/learn/react-developer-tools">react.dev/learn/react-developer-tools</a> راهنمایش هست). بعد از نصب، در <code>F12</code> دو تب جدید می‌بینی:</p>
+<ul>
+<li><strong>Components:</strong> درخت کامپوننت‌ها، props و state هر کدام</li>
+<li><strong>Profiler:</strong> بررسی کارایی (بعداً)</li>
+</ul>
+<h3>افزونه‌های VS Code</h3>
+<p>بعد از نصب VS Code (بخش ۷)، این افزونه‌ها مفیدند:</p>
+<ul>
+<li><strong>Prettier:</strong> قالب‌بندی خودکار کد</li>
+<li><strong>ES7+ React/Redux/React-Native snippets:</strong> میان‌برهای کدنویسی (اختیاری)</li>
+<li><strong>Auto Rename Tag:</strong> با عوض شدن تگ باز، تگ بسته هم عوض می‌شود</li>
+</ul>
+<p>برای راهنمای رسمی ادیتور: <a href="https://react.dev/learn/editor-setup">react.dev/learn/editor-setup</a>.</p>
+<hr>
+<h2>۱۴. اشتباه‌های رایج</h2>
+<table>
+<thead>
+<tr>
+<th>اشتباه</th>
+<th>خطا یا نشانه</th>
+<th>درست</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;div class=&quot;box&quot;&gt;</code></td>
+<td>هشدار در کنسول؛ استایل اعمال نمی‌شود</td>
+<td><code>&lt;div className=&quot;box&quot;&gt;</code></td>
+</tr>
+<tr>
+<td><code>&lt;img src=&quot;a.png&quot;&gt;</code></td>
+<td>خطای Syntax (تگ بسته نشده)</td>
+<td><code>&lt;img src=&quot;a.png&quot; /&gt;</code></td>
+</tr>
+<tr>
+<td>دو عنصر کنار هم بدون ریشه</td>
+<td>«Adjacent JSX elements must be wrapped»</td>
+<td>داخل <code>&lt;&gt; ... &lt;/&gt;</code></td>
+</tr>
+<tr>
+<td><code>function card() {...}</code></td>
+<td>کامپوننت ساخته نمی‌شود؛ اشتباهاً تگ HTML فرض می‌شود</td>
+<td><code>function Card() {...}</code></td>
+</tr>
+<tr>
+<td><code>style=&quot;color: red&quot;</code></td>
+<td>خطا؛ استایل باید آبجکت باشد</td>
+<td><code>style={{ color: &#39;red&#39; }}</code></td>
+</tr>
+<tr>
+<td><code>&lt;label for=&quot;a&quot;&gt;</code></td>
+<td>هشدار</td>
+<td><code>&lt;label htmlFor=&quot;a&quot;&gt;</code></td>
+</tr>
+<tr>
+<td>فراموش کردن <code>export default</code></td>
+<td>«does not provide an export named default»</td>
+<td><code>export default function ...</code></td>
+</tr>
+<tr>
+<td>import با مسیر غلط</td>
+<td>«Failed to resolve import»</td>
+<td>بررسی <code>./</code> و اسم فایل</td>
+</tr>
+<tr>
+<td>کامپوننت با حرف بزرگ نیست</td>
+<td>خطای نمایش تگ ناشناخته</td>
+<td><code>&lt;Greeting /&gt;</code></td>
+</tr>
+<tr>
+<td><code>{}</code> اضافه یا کم</td>
+<td>خطای Syntax</td>
+<td>هر <code>{</code> باید بسته شود</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>توصیه:</strong> نسخه‌ی درست همه‌ی این‌ها در مثال ۸ پروژه آمده. نسخه‌ی غلط را عمداً بنویس و خطا را ببین! خوندن پیام خطا مهارتی است که باید تمرین شود.</p>
+</blockquote>
+<hr>
+<h2>۱۵. تمرین‌ها و پروژه‌ی این قسمت</h2>
+<p>کد کامل این قسمت (مثال‌ها، تمرین‌ها و پاسخ‌ها) در پوشه‌ی <code>session-01/project</code> مخزن سری است. با <code>npm run dev</code> اجرا کن و از صفحه‌ی فهرست شروع کن. مثال‌های ۱۰ (JSX زیر کاپوت) و ۱۱ (استایل‌دهی) را هم حتماً ببین.</p>
+<h3>تمرین‌ها</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>تمرین</th>
+<th>سطح</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>۱</td>
+<td>صفحه‌ی «درباره‌ی من» فقط با تگ‌های JSX (About me)</td>
+<td>⭐</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>کامپوننت <code>ProfileCard</code> در فایل جدا، سه بار استفاده</td>
+<td>⭐⭐</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>تبدیل یک صفحه‌ی HTML (با چند اشتباه کلاسیک) به JSX</td>
+<td>⭐⭐</td>
+</tr>
+<tr>
+<td>۴</td>
+<td><strong>چالش:</strong> صفحه‌ی قیمت‌گذاری با سه کامپوننت پلن (Pricing page)</td>
+<td>⭐⭐⭐</td>
+</tr>
+</tbody></table>
+<p>صورت کامل تمرین‌ها، راهنما و «شکار باگ» در فایل <code>exercises.md</code> است.</p>
+<h3>پروژه‌ی این قسمت: کارت ویزیت دیجیتال (Digital Business Card)</h3>
+<p>یک کارت ویزیت با این کامپوننت‌ها بساز:</p>
+<pre dir="ltr"><code class="language-text">DigitalCard
+├── CardHeader     ← اسم و عنوان شغلی
+├── Avatar         ← عکس پروفایل
+├── SkillList      ← مهارت‌ها
+└── ContactLinks   ← لینک‌های ارتباطی
+</code></pre>
+<p><strong>شخصی‌سازی کن:</strong> اسم، مهارت‌ها و لینک‌ها را با اطلاعات خودت عوض کن.
+جزئیات مراحل ساخت در <code>project.md</code> آمده است.</p>
+<p>این پروژه تا پایان سری رشد می‌کند؛ پس جدی بگیرش! 😉</p>
+<hr>
+<h2>۱۶. خودآزمون</h2>
+<p>پیش از ادامه، ده سؤال زیر را بدون نگاه کردن به مقاله جواب بده. پاسخ‌ها پایین سؤال‌ها هستند.</p>
+<p><strong>۱.</strong> کدام جمله روش <strong>Declarative</strong> را توصیف می‌کند؟</p>
+<ul>
+<li>الف) «عنصر را پیدا کن و متنش را عوض کن»</li>
+<li>ب) «به ازای این داده، صفحه این شکلی است»</li>
+</ul>
+<p><strong>۲.</strong> کدام دستور یک پروژه‌ی React با Vite می‌سازد؟</p>
+<ul>
+<li>الف) <code>npx create-react-app my-app</code></li>
+<li>ب) <code>npm create vite@latest my-app -- --template react</code></li>
+</ul>
+<p><strong>۳.</strong> جاهای خالی را پر کن: برنامه از فایل <code>index.html</code> شروع می‌شود، بعد فایل <code>____.jsx</code> اجرا می‌شود و <code>createRoot</code> کامپوننت <code>____</code> را داخل عنصری با <code>id=&quot;____&quot;</code> سوار می‌کند.</p>
+<p><strong>۴.</strong> کدام اسم‌ها برای کامپوننت <strong>معتبرند</strong>؟ <code>profileCard</code>، <code>ProfileCard</code>، <code>Card</code>، <code>3Card</code></p>
+<p><strong>۵.</strong> این کد چه مشکلی دارد؟</p>
+<pre dir="ltr"><code class="language-jsx">function App() {
+  return (
+    &lt;h1&gt;Title&lt;/h1&gt;
+    &lt;p&gt;Text&lt;/p&gt;
+  )
+}
+</code></pre>
+<p><strong>۶.</strong> چرا در JSX می‌نویسیم <code>className</code> و نه <code>class</code>؟</p>
+<p><strong>۷.</strong> کدام‌یک <strong>داخل</strong> آکولاد JSX کار می‌کند؟</p>
+<ul>
+<li>الف) <code>{ 2 + 3 }</code></li>
+<li>ب) <code>{ if (ok) { &#39;yes&#39; } }</code></li>
+<li>ج) <code>{ ok ? &#39;yes&#39; : &#39;no&#39; }</code></li>
+<li>د) <code>{ for (const x of items) { x } }</code></li>
+</ul>
+<p><strong>۸.</strong> فایل <code>parts.jsx</code> این را export کرده: <code>export function Title() {...}</code>. کدام import درست است؟</p>
+<ul>
+<li>الف) <code>import Title from &#39;./parts.jsx&#39;</code></li>
+<li>ب) <code>import { Title } from &#39;./parts.jsx&#39;</code></li>
+</ul>
+<p><strong>۹.</strong> چرا نوشتن <code>new Date()</code> در بدنه‌ی یک کامپوننت هشدار می‌دهد؟</p>
+<p><strong>۱۰.</strong> یک CSS Module به اسم <code>Card.module.css</code> دارای کلاس <code>.card</code> است. چطور از آن استفاده می‌کنیم؟</p>
+<h3>پاسخ‌ها</h3>
+<p><strong>۱)</strong> ب. روش Declarative یعنی توصیف «شکل نهایی»، نه دستور دادن قدم‌به‌قدم.</p>
+<p><strong>۲)</strong> ب. <code>create-react-app</code> دیگر توصیه نمی‌شود.</p>
+<p><strong>۳)</strong> <code>main</code>، <code>App</code>، <code>root</code>.</p>
+<p><strong>۴)</strong> <code>ProfileCard</code> و <code>Card</code>. اسم کامپوننت باید با <strong>حرف بزرگ</strong> شروع شود و <code>3Card</code> اسم معتبر جاوااسکریپت هم نیست.</p>
+<p><strong>۵)</strong> دو عنصر ریشه. باید هر دو را داخل یک عنصر یا Fragment (<code>&lt;&gt; ... &lt;/&gt;</code>) گذاشت.</p>
+<p><strong>۶)</strong> چون JSX در نهایت به جاوااسکریپت تبدیل می‌شود و <code>class</code> در جاوااسکریپت کلمه‌ی رزرو است. اتریبیوت <code>className</code> همین مشکل را حل می‌کند.</p>
+<p><strong>۷)</strong> الف و ج. آکولاد فقط <strong>عبارت</strong> (expression) قبول می‌کند؛ <code>if</code> و <code>for</code> دستورند.</p>
+<p><strong>۸)</strong> ب. با <code>export default</code> بدون آکولاد import می‌کنیم؛ با named export باید اسم را دقیق و داخل آکولاد بنویسیم.</p>
+<p><strong>۹)</strong> چون کامپوننت باید <strong>خالص</strong> باشد (ورودی یکسان، خروجی یکسان). <code>new Date()</code> در هر رندر مقدار تازه می‌دهد و خروجی را ناپایدار می‌کند.</p>
+<p><strong>۱۰)</strong> <code>import styles from &#39;./Card.module.css&#39;</code> و بعد <code>className={styles.card}</code>.</p>
+<p><strong>امتیاز:</strong> ۹ تا ۱۰ عالی است و آماده‌ای برای قسمت بعد. ۶ تا ۸ یعنی بخش‌های اشتباه را یک بار دیگر بخوان. کمتر از ۶ هم یعنی مقاله را یک بار دیگر با کد زدن همراهی کن؛ اشکالی ندارد!</p>
+<hr>
+<h2>۱۷. جمع‌بندی</h2>
+<p>در این قسمت یاد گرفتیم:</p>
+<ul>
+<li>✅ React چه مشکلی را حل می‌کند و تفاوت روش <strong>Imperative</strong> و <strong>Declarative</strong></li>
+<li>✅ فرمول <strong>UI = f(state)</strong> و تفکر <strong>کامپوننتی</strong></li>
+<li>✅ نصب Node.js و ساخت پروژه با <strong>Vite</strong></li>
+<li>✅ ساختار پوشه‌ها و مسیر <code>index.html ← main.jsx ← App.jsx</code></li>
+<li>✅ ساخت اولین <strong>Component</strong> و قوانین پایه‌ی <strong>JSX</strong></li>
+<li>✅ <code>import</code> و <code>export</code> (default و named)</li>
+<li>✅ نصب VS Code و آشنایی با ابزارها</li>
+<li>✅ JSX زیر کاپوت: چرا قوانین JSX این‌طورند</li>
+<li>✅ سه راه استایل‌دهی: CSS سراسری، CSS Module و inline</li>
+<li>✅ جاوااسکریپتی که React به آن نیاز دارد (چک‌لیست)</li>
+<li>✅ اشتباه‌های رایج و نحوه‌ی خواندن پیام خطا</li>
+</ul>
+<p><strong>قسمت بعد:</strong> JSX در عمق: عبارت‌ها، Fragment، استایل‌دهی، قواعد دقیق و «JSX زیر کاپوت چه می‌شود».</p>
+<h3>چک‌لیست پایان قسمت</h3>
+<ul>
+<li>☐ چک‌لیست جاوااسکریپت را خوانده‌ام و بیشتر موارد را می‌شناسم</li>
+<li>☐ VS Code و Node.js را نصب کرده‌ام</li>
+<li>☐ <code>node -v</code> را در ترمینال می‌زنم و جواب می‌گیرم</li>
+<li>☐ پروژه‌ی Vite را ساخته و اجرا کرده‌ام</li>
+<li>☐ می‌توانم مسیر <code>index.html ← main.jsx ← App.jsx</code> را توضیح بدهم</li>
+<li>☐ اولین کامپوننتم را نوشته‌ام و در فایل جدا گذاشته‌ام</li>
+<li>☐ تمرین ۱ و ۲ را انجام داده‌ام</li>
+<li>☐ پروژه‌ی کارت ویزیت را با اطلاعات خودم ساخته‌ام</li>
+<li>☐ مثال‌های ۱۰ و ۱۱ (JSX زیر کاپوت و استایل‌دهی) را اجرا کرده‌ام</li>
+<li>☐ خودآزمون را حل کرده‌ام</li>
+</ul>
+<h3>منابع</h3>
+<ul>
+<li><a href="https://react.dev/learn">React: Quick Start</a></li>
+<li><a href="https://react.dev/learn/creating-a-react-app">React: Creating a React App</a></li>
+<li><a href="https://react.dev/blog/2026/09/09/react-19-3">React 19.3: بلاگ رسمی</a></li>
+<li><a href="https://react.dev/learn/react-compiler">React Compiler</a></li>
+<li><a href="https://vite.dev/guide/">Vite: Getting Started</a></li>
+<li><a href="https://nodejs.org">Node.js</a></li>
+</ul>
+<p>اگر سؤالی داشتی، در بخش نظرات همین مقاله بپرس. قسمت بعد می‌بینمت! 👋</p>
+
+</div></div>
+<script>
+  const content = document.getElementById('content')
+  const original = content.innerHTML
+  const msg = (t) => { document.getElementById('msg').textContent = t }
+
+  function tablesToLists(root) {
+    root.querySelectorAll('table').forEach((t) => {
+      const rows = [...t.querySelectorAll('tr')]
+      const head = [...rows[0].children].map((c) => c.textContent.trim())
+      const ul = document.createElement('ul')
+      rows.slice(1).forEach((r) => {
+        const cells = [...r.children]
+        const li = document.createElement('li')
+        li.innerHTML = '<strong>' + cells[0].innerHTML + '</strong>' +
+          cells.slice(1).map((c, i) => ' — ' + (head[i + 1] ? head[i + 1] + ': ' : '') + c.innerHTML).join('')
+        ul.appendChild(li)
+      })
+      t.replaceWith(ul)
+    })
+  }
+
+  document.getElementById('noTables').addEventListener('change', (e) => {
+    content.innerHTML = original
+    if (e.target.checked) tablesToLists(content)
+  })
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const htmlStr = content.innerHTML
+    const text = content.innerText
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([htmlStr], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' }),
+      })])
+      msg('Copied! Now paste (Ctrl+V) in the editor.')
+    } catch (err) {
+      const range = document.createRange(); range.selectNodeContents(content)
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range)
+      document.execCommand('copy')
+      msg('Copied (fallback). Now paste (Ctrl+V) in the editor.')
+    }
+  })
+</script>
+</body>
+</html>

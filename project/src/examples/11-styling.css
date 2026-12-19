@@ -1,0 +1,7 @@
+/* Way 1: a normal CSS file, imported once. These rules are GLOBAL. */
+.styled-note {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 8px 14px;
+  border-radius: 6px;
+}

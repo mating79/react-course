@@ -1,0 +1,45 @@
+/* Shared styles for all examples in part 1 */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #6366f1;
+  --accent-soft: #eef2ff;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+code { background: var(--accent-soft); padding: 0 6px; border-radius: 4px; }
+
+.topbar {
+  display: flex; gap: 16px; align-items: center;
+  padding: 12px 24px; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.stage { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+
+.menu { max-width: 760px; margin: 32px auto; padding: 0 20px; }
+.menu h2 { margin-top: 32px; }
+.menu ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.menu li a {
+  display: block; padding: 10px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+}
+.menu li a:hover { border-color: var(--accent); }
+.menu small { color: var(--muted); display: block; }
+
+/* اجزای عمومی برای مثال‌ها و تمرین‌ها */
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin: 12px 0; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+.row > * { flex: 1 1 200px; }
+.muted { color: var(--muted); }
+.badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 18px; font: inherit; cursor: pointer; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; display: block; }

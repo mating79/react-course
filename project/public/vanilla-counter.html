@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Counter with plain JavaScript</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 48px auto; line-height: 1.7; }
+    button { font: inherit; padding: 6px 16px; }
+    .big { font-size: 48px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Counter (Imperative way)</h1>
+  <div class="big" id="count-label">0</div>
+  <p id="message">No clicks yet</p>
+  <button id="plus">+1</button>
+  <button id="reset">Reset</button>
+  <p><a href="/">&larr; Back to the menu</a></p>
+
+  <script>
+    // Here WE give the orders: what to change, where, and how.
+    let count = 0
+    const label = document.getElementById('count-label')
+    const message = document.getElementById('message')
+
+    function render() {
+      label.textContent = count            // 1) update the number by hand
+      if (count === 0) {                   // 2) update the message by hand
+        message.textContent = 'No clicks yet'
+      } else if (count <= 5) {
+        message.textContent = 'Keep going!'
+      } else {
+        message.textContent = 'Great! More than 5 clicks 🎉'
+      }
+    }
+
+    document.getElementById('plus').addEventListener('click', () => {
+      count = count + 1
+      render()                             // 3) we must remember to call render again
+    })
+    document.getElementById('reset').addEventListener('click', () => {
+      count = 0
+      render()
+    })
+  </script>
+</body>
+</html>

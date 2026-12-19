@@ -1,0 +1,13 @@
+/* Vite lets us import CSS like a module */
+.dcard { max-width: 420px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(30, 41, 59, .08); }
+.dcard-header { background: linear-gradient(135deg, #6366f1, #8b5cf6); padding: 32px 20px 56px; text-align: center; color: #fff; }
+.dcard-header h1 { margin: 8px 0 0; font-size: 24px; }
+.dcard-header p { margin: 0; opacity: .85; }
+.dcard-avatar { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #fff; background: #fff; margin-top: -48px; position: relative; }
+.dcard-body { padding: 0 24px 24px; text-align: center; }
+.dcard-body h2 { font-size: 16px; color: var(--muted); margin: 20px 0 8px; }
+.skills { list-style: none; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.links { display: grid; gap: 8px; }
+.links a { display: block; padding: 8px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; }
+.links a:hover { border-color: var(--accent); }
+.dcard-footer { border-top: 1px solid var(--border); padding: 10px; text-align: center; font-size: 13px; color: var(--muted); }

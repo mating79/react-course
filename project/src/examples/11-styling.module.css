@@ -1,0 +1,13 @@
+/* Way 2: a CSS Module (the file name ends with .module.css).
+   Class names are made unique automatically, so they cannot clash. */
+.card {
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 12px 0;
+}
+
+.title {
+  color: var(--accent);
+  margin-top: 0;
+}
