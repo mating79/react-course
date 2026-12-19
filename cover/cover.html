@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #f8fafc;
+    background:
+      radial-gradient(900px 700px at 22% 50%, rgba(97, 218, 251, .22), transparent 65%),
+      radial-gradient(800px 600px at 95% 5%, rgba(34, 197, 94, .20), transparent 60%),
+      radial-gradient(700px 500px at 60% 110%, rgba(99, 102, 241, .22), transparent 60%),
+      #07090f;
+    position: relative;
+  }
+  /* faint grid */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
+  }
+  .code {
+    position: absolute; left: 70px; bottom: 60px; direction: ltr; text-align: left;
+    font-family: Consolas, "Courier New", monospace; font-size: 30px; line-height: 1.6;
+    color: rgba(148, 163, 184, .38);
+  }
+  .code b { color: rgba(97, 218, 251, .55); font-weight: 400; }
+  .code i { color: rgba(74, 222, 128, .5); font-style: normal; }
+
+  .logo { position: absolute; left: 130px; top: 190px; width: 640px; height: 640px; filter: drop-shadow(0 0 40px rgba(97,218,251,.55)); }
+
+  .content { position: absolute; right: 110px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 34px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 12px 30px; border-radius: 999px; font-size: 34px; font-weight: 700;
+    background: rgba(34, 197, 94, .16); border: 2px solid rgba(34, 197, 94, .6); color: #86efac;
+  }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 14px #22c55e; }
+  h1 { font-size: 128px; white-space: nowrap; line-height: 1.15; font-weight: 800; letter-spacing: -1px; }
+  h1 .react { font-family: "Segoe UI", Arial, sans-serif; direction: ltr; unicode-bidi: isolate; color: #61dafb; text-shadow: 0 0 50px rgba(97,218,251,.55); }
+  .sub { font-size: 54px; line-height: 1.5; color: #cbd5e1; font-weight: 500; }
+  .sub .c { direction: ltr; unicode-bidi: isolate; color: #f8fafc; font-weight: 700; }
+  .chips { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; direction: ltr; }
+  .chip { font-family: Consolas, "Courier New", monospace; font-size: 32px; padding: 10px 26px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.18); color: #e2e8f0; }
+
+  .brand { position: absolute; right: 110px; bottom: 56px; display: flex; align-items: center; gap: 16px; font-size: 34px; color: #94a3b8; }
+  .brand strong { color: #f8fafc; }
+  .brand .bar { width: 6px; height: 36px; border-radius: 3px; background: #22c55e; }
+</style>
+</head>
+<body>
+  <div class="code">
+    <b>function</b> App() {<br>
+    &nbsp;&nbsp;<b>return</b> &lt;<i>Hello</i> /&gt;<br>
+    }
+  </div>
+
+  <svg class="logo" viewBox="-210 -210 420 420" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#61dafb" stroke-width="15">
+      <ellipse rx="190" ry="72"/>
+      <ellipse rx="190" ry="72" transform="rotate(60)"/>
+      <ellipse rx="190" ry="72" transform="rotate(120)"/>
+    </g>
+    <circle r="30" fill="#61dafb"/>
+  </svg>
+
+  <div class="content">
+    <div class="pill"><span class="dot"></span>آموزش · قسمت ۱</div>
+    <h1><span class="react">React</span><br>از صفر تا متوسط</h1>
+    <div class="sub">شروع مسیر، نصب و اولین <span class="c">Component</span></div>
+    <div class="chips">
+      <span class="chip">Vite</span><span class="chip">JSX</span><span class="chip">Node.js</span><span class="chip">React 19</span>
+    </div>
+  </div>
+
+  <div class="brand"><span class="bar"></span><span><strong>رادیو اسکریپت</strong> · radioscript.dev</span></div>
+</body>
+</html>
