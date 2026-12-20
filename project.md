@@ -41,7 +41,7 @@ DigitalCard
 
 3. **`CardHeader`:** a `<header>` with an `<h1>` (name) and a `<p>` (job title).
 
-4. **`Avatar`:** `<img src="/avatar.svg" alt="...">`. The image lives in `public/`.
+4. **`Avatar`:** `<img src="/avatar.svg" alt="..." />`. The image lives in `public/`.
 
 5. **`SkillList`:** an `<h2>` + a `<ul>` with several `<li>` (each with `className="badge"`).
 

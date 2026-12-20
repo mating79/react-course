@@ -22,7 +22,7 @@
   <label><input type="checkbox" id="noTables"> Convert tables to lists</label>
   <span class="msg" id="msg"></span>
 </div>
-<p class="hint">Click the green button, open the RadioScript editor, click inside the content area and press Ctrl+V. Title: <strong>React از صفر تا متوسط — قسمت ۱: شروع مسیر، نصب و اولین Component</strong></p>
+<p class="hint">Click the green button, open the RadioScript editor, click inside the content area and press Ctrl+V. Title: <strong>آموزش React — قسمت ۱: شروع مسیر، نصب و اولین Component</strong></p>
 <div class="paper"><div id="content" dir="rtl">
 <p>اگر مدتی با HTML و CSS و کمی جاوااسکریپت کار کرده باشی، احتمالاً اسم React را زیاد شنیده‌ای. در آگهی‌های استخدام، در ویدیوهای آموزشی، در بحث‌های «کدام فریم‌ورک؟» و در پروژه‌های متن‌باز.</p>
 <p>اما سؤال اصلی این است:</p>
@@ -161,27 +161,25 @@ export { shout }                                    // ES module export
 </ol>
 <hr>
 <h2>۳. ساختار فایل‌ها</h2>
-<p>کد هر قسمت در پوشه‌ی مستقل خودش است:</p>
+<p>فایل‌های قسمت اول در ساختار زیر قرار دارند:</p>
 <pre dir="ltr"><code class="language-text">react-course/
-├── session-01/
-│   ├── article.md          ← همین مقاله
-│   ├── exercises.md        ← صورت تمرین‌ها
-│   ├── project.md          ← توضیح پروژه‌ی این قسمت
-│   └── project/            ← پروژه‌ی Vite (کد مثال‌ها، تمرین‌ها، پاسخ‌ها)
-│       └── src/
-│           ├── examples/       ← مثال‌ها
-│           ├── exercises/      ← فایل‌های شروع تمرین‌ها
-│           ├── solutions/      ← پاسخ‌ها (بعد از تلاش خودت ببین!)
-│           └── mini-project/   ← پروژه‌ی این قسمت
-├── session-02/
-└── ...
+├── article.md          ← همین مقاله
+├── class-plan.md       ← برنامه‌ی تدریس
+├── exercises.md        ← صورت تمرین‌ها
+├── project.md          ← توضیح پروژه‌ی این قسمت
+└── project/            ← پروژه‌ی Vite (کد مثال‌ها، تمرین‌ها، پاسخ‌ها)
+    └── src/
+        ├── examples/       ← مثال‌ها
+        ├── exercises/      ← فایل‌های شروع تمرین‌ها
+        ├── solutions/      ← پاسخ‌ها (بعد از تلاش خودت ببین!)
+        └── mini-project/   ← پروژه‌ی این قسمت
 </code></pre>
 <blockquote>
 <p><strong>کد کامل این قسمت</strong> (مثال‌ها، تمرین‌ها و پاسخ‌ها) در مخزن گیت‌هاب دوره است: <a href="https://github.com/mating79/react-course">github.com/mating79/react-course</a></p>
 </blockquote>
-<p>برای اجرای هر قسمت:</p>
+<p>برای اجرای قسمت اول:</p>
 <pre dir="ltr"><code class="language-bash">git clone https://github.com/mating79/react-course.git
-cd react-course/session-01/project
+cd react-course/project
 npm install
 npm run dev
 </code></pre>
@@ -229,7 +227,15 @@ document.getElementById(&#39;plus&#39;).addEventListener(&#39;click&#39;, () =&g
 <li>هرچه برنامه بزرگ‌تر شود، ردیابی «کدام قسمت صفحه را کدام کد عوض کرد؟» دردسرسازتر می‌شود.</li>
 </ul>
 <p>همین شمارنده با React (<strong>روش Declarative</strong>؛ یعنی «توصیف کن چه شکلی باشد»):</p>
-<pre dir="ltr"><code class="language-jsx">function Counter() {
+<pre dir="ltr"><code class="language-jsx">import { useState } from &#39;react&#39;
+
+function messageFor(count) {
+  if (count === 0) return &#39;No clicks yet&#39;
+  if (count &lt;= 5) return &#39;Keep going!&#39;
+  return &#39;Great! More than 5 clicks 🎉&#39;
+}
+
+function Counter() {
   const [count, setCount] = useState(0)
 
   return (
@@ -581,10 +587,10 @@ return (
 &lt;input /&gt;
 &lt;br /&gt;
 </code></pre>
-<p><strong>۳. <code>class</code> نه، <code>className</code>:</strong> چون <code>class</code> در جاوااسکریپت کلمه‌ی رزرو است.</p>
+<p><strong>۳. از <code>className</code> استفاده کن:</strong> React برای تنظیم کلاس CSS از پراپ <code>className</code> استفاده می‌کند و آن را به اتریبیوت <code>class</code> در HTML تبدیل می‌کند.</p>
 <pre dir="ltr"><code class="language-jsx">&lt;div className=&quot;box&quot;&gt;...&lt;/div&gt;
 </code></pre>
-<p><strong>۴. اتریبیوت‌ها camelCase:</strong> <code>tabindex</code> ← <code>tabIndex</code>، <code>for</code> ← <code>htmlFor</code>، <code>onclick</code> ← <code>onClick</code>.</p>
+<p><strong>۴. بیشتر اتریبیوت‌ها camelCase هستند:</strong> <code>tabindex</code> ← <code>tabIndex</code>، <code>for</code> ← <code>htmlFor</code>، <code>onclick</code> ← <code>onClick</code>. ویژگی‌های <code>aria-*</code> و <code>data-*</code> به همان شکل HTML نوشته می‌شوند.</p>
 <p><strong>۵. کامنت داخل JSX:</strong></p>
 <pre dir="ltr"><code class="language-jsx">{/* This is a comment */}
 </code></pre>
@@ -630,7 +636,7 @@ createElement(&#39;h1&#39;, { className: &#39;title&#39; }, &#39;Hello&#39;)
 </tr>
 <tr>
 <td><code>className</code> به‌جای <code>class</code></td>
-<td>اتریبیوت‌ها به یک <strong>آبجکت جاوااسکریپت</strong> تبدیل می‌شوند و <code>class</code> کلمه‌ی رزرو است</td>
+<td>React از نام پراپ <code>className</code> (هم‌نام با ویژگی DOM) برای تنظیم کلاس HTML استفاده می‌کند</td>
 </tr>
 <tr>
 <td>اسم کامپوننت با حرف بزرگ</td>
@@ -714,10 +720,10 @@ export default function App() {
 }
 </code></pre>
 <blockquote>
-<p><strong>«خالص بودن» (Purity):</strong> کامپوننت باید مثل یک <strong>فرمول ریاضی</strong> باشد: ورودی یکسان، خروجی یکسان. کارهایی مثل <code>new Date()</code> یا <code>Math.random()</code> در بدنه‌ی رندر، خروجی را ناپایدار می‌کنند. ابزار lint پروژه هم همین را هشدار می‌دهد. قسمت ۳ این بحث را باز می‌کنیم.</p>
+<p><strong>«خالص بودن» (Purity):</strong> کامپوننت باید مثل یک <strong>فرمول ریاضی</strong> باشد: ورودی یکسان، خروجی یکسان. کارهایی مثل <code>new Date()</code> یا <code>Math.random()</code> در بدنه‌ی رندر، خروجی را ناپایدار می‌کنند. قسمت ۳ این بحث را باز می‌کنیم.</p>
 </blockquote>
 <h3>محدودیت: همه‌ی کپی‌ها مثل هم‌اند</h3>
-<p>وقتی یک کامپوننت را سه بار استفاده کنیم، سه کپی <strong>دقیقاً یکسان</strong> می‌گیریم. اگر بخواهیم هر کارت اسم و امتیاز خودش را داشته باشد چه؟ جواب: <strong>props</strong>، موضوع قسمت بعد. 🎯</p>
+<p>وقتی یک کامپوننت را سه بار استفاده کنیم، سه کپی <strong>دقیقاً یکسان</strong> می‌گیریم. اگر بخواهیم هر کارت اسم و امتیاز خودش را داشته باشد چه؟ جواب: <strong>props</strong>، موضوع قسمت ۳. 🎯</p>
 <hr>
 <h2>۱۱. import و export</h2>
 <p>هر کامپوننت معمولاً در <strong>فایل خودش</strong> است. برای استفاده، باید آن را <strong>export</strong> و در جای دیگر <strong>import</strong> کنیم.</p>
@@ -773,7 +779,7 @@ import { Title, Note } from &#39;./parts.jsx&#39;
 </thead>
 <tbody><tr>
 <td><code>&lt;div class=&quot;box&quot;&gt;</code></td>
-<td>هشدار در کنسول؛ استایل اعمال نمی‌شود</td>
+<td>هشدار در کنسول</td>
 <td><code>&lt;div className=&quot;box&quot;&gt;</code></td>
 </tr>
 <tr>
@@ -827,7 +833,7 @@ import { Title, Note } from &#39;./parts.jsx&#39;
 </blockquote>
 <hr>
 <h2>۱۴. تمرین‌ها و پروژه‌ی این قسمت</h2>
-<p>کد کامل این قسمت (مثال‌ها، تمرین‌ها و پاسخ‌ها) در پوشه‌ی <code>session-01/project</code> از <a href="https://github.com/mating79/react-course">مخزن گیت‌هاب دوره</a> است. با <code>npm run dev</code> اجرا کن و از صفحه‌ی فهرست شروع کن. مثال‌های ۱۰ (JSX زیر کاپوت) و ۱۱ (استایل‌دهی) را هم حتماً ببین.</p>
+<p>کد کامل این قسمت (مثال‌ها، تمرین‌ها و پاسخ‌ها) در پوشه‌ی <code>project</code> از <a href="https://github.com/mating79/react-course">مخزن گیت‌هاب دوره</a> است. با <code>npm run dev</code> اجرا کن و از صفحه‌ی فهرست شروع کن. مثال‌های ۱۰ (JSX زیر کاپوت) و ۱۱ (استایل‌دهی) را هم حتماً ببین.</p>
 <h3>تمرین‌ها</h3>
 <table>
 <thead>
@@ -906,7 +912,7 @@ import { Title, Note } from &#39;./parts.jsx&#39;
 <li>الف) <code>import Title from &#39;./parts.jsx&#39;</code></li>
 <li>ب) <code>import { Title } from &#39;./parts.jsx&#39;</code></li>
 </ul>
-<p><strong>۹.</strong> چرا نوشتن <code>new Date()</code> در بدنه‌ی یک کامپوننت هشدار می‌دهد؟</p>
+<p><strong>۹.</strong> چرا استفاده از <code>new Date()</code> برای محاسبه‌ی خروجی یک کامپوننت می‌تواند مشکل‌ساز باشد؟</p>
 <p><strong>۱۰.</strong> یک CSS Module به اسم <code>Card.module.css</code> دارای کلاس <code>.card</code> است. چطور از آن استفاده می‌کنیم؟</p>
 <h3>پاسخ‌ها</h3>
 <p><strong>۱)</strong> ب. روش Declarative یعنی توصیف «شکل نهایی»، نه دستور دادن قدم‌به‌قدم.</p>
@@ -914,7 +920,7 @@ import { Title, Note } from &#39;./parts.jsx&#39;
 <p><strong>۳)</strong> <code>main</code>، <code>App</code>، <code>root</code>.</p>
 <p><strong>۴)</strong> <code>ProfileCard</code> و <code>Card</code>. اسم کامپوننت باید با <strong>حرف بزرگ</strong> شروع شود و <code>3Card</code> اسم معتبر جاوااسکریپت هم نیست.</p>
 <p><strong>۵)</strong> دو عنصر ریشه. باید هر دو را داخل یک عنصر یا Fragment (<code>&lt;&gt; ... &lt;/&gt;</code>) گذاشت.</p>
-<p><strong>۶)</strong> چون JSX در نهایت به جاوااسکریپت تبدیل می‌شود و <code>class</code> در جاوااسکریپت کلمه‌ی رزرو است. اتریبیوت <code>className</code> همین مشکل را حل می‌کند.</p>
+<p><strong>۶)</strong> چون React پراپ <code>className</code> را برای تنظیم کلاس CSS تعریف کرده و آن را به اتریبیوت <code>class</code> در HTML تبدیل می‌کند.</p>
 <p><strong>۷)</strong> الف و ج. آکولاد فقط <strong>عبارت</strong> (expression) قبول می‌کند؛ <code>if</code> و <code>for</code> دستورند.</p>
 <p><strong>۸)</strong> ب. با <code>export default</code> بدون آکولاد import می‌کنیم؛ با named export باید اسم را دقیق و داخل آکولاد بنویسیم.</p>
 <p><strong>۹)</strong> چون کامپوننت باید <strong>خالص</strong> باشد (ورودی یکسان، خروجی یکسان). <code>new Date()</code> در هر رندر مقدار تازه می‌دهد و خروجی را ناپایدار می‌کند.</p>

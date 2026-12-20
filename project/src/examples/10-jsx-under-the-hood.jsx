@@ -9,8 +9,8 @@ import { createElement } from 'react'
 function WithJsx() {
   return (
     <div className="box">
-      <h2 className="badge">With JSX</h2>
-      <p>Nice to read.</p>
+      <h2 className="badge">Hello React!</h2>
+      <p>The same element tree.</p>
     </div>
   )
 }
@@ -21,15 +21,17 @@ function WithoutJsx() {
   return createElement(
     'div',
     { className: 'box' },
-    createElement('h2', { className: 'badge' }, 'Without JSX'),
-    createElement('p', null, 'Same output, harder to read.'),
+    createElement('h2', { className: 'badge' }, 'Hello React!'),
+    createElement('p', null, 'The same element tree.'),
   )
 }
 
 export default function JsxUnderTheHood() {
   return (
     <>
+      <h3>With JSX</h3>
       <WithJsx />
+      <h3>Without JSX</h3>
       <WithoutJsx />
       <p className="muted">
         Open the Elements tab in DevTools: both boxes produce the same HTML.

@@ -9,7 +9,7 @@ const current = groups
   .find((item) => item.id === demoId)
 
 export default function App() {
-  if (!current) {
+  if (!current?.Component) {
     return <Menu groups={groups} />
   }
 
@@ -21,7 +21,7 @@ export default function App() {
         <a href="./">&larr; Menu</a>
         <strong>{current.title}</strong>
       </nav>
-      <main the lessonName="stage">
+      <main className="stage">
         <Demo />
       </main>
     </>

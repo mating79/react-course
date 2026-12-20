@@ -1,4 +1,4 @@
-# React از صفر تا متوسط — قسمت ۱: شروع مسیر، نصب و اولین Component
+# آموزش React — قسمت ۱: شروع مسیر، نصب و اولین Component
 
 > **دسته‌بندی:** آموزش · React · توسعه‌ی وب
 > **تگ‌ها:** React، JavaScript، JSX، Vite، Component، آموزش React
@@ -112,31 +112,29 @@ export { shout }                                    // ES module export
 
 ## ۳. ساختار فایل‌ها
 
-کد هر قسمت در پوشه‌ی مستقل خودش است:
+فایل‌های قسمت اول در ساختار زیر قرار دارند:
 
 ```text
 react-course/
-├── session-01/
-│   ├── article.md          ← همین مقاله
-│   ├── exercises.md        ← صورت تمرین‌ها
-│   ├── project.md          ← توضیح پروژه‌ی این قسمت
-│   └── project/            ← پروژه‌ی Vite (کد مثال‌ها، تمرین‌ها، پاسخ‌ها)
-│       └── src/
-│           ├── examples/       ← مثال‌ها
-│           ├── exercises/      ← فایل‌های شروع تمرین‌ها
-│           ├── solutions/      ← پاسخ‌ها (بعد از تلاش خودت ببین!)
-│           └── mini-project/   ← پروژه‌ی این قسمت
-├── session-02/
-└── ...
+├── article.md          ← همین مقاله
+├── class-plan.md       ← برنامه‌ی تدریس
+├── exercises.md        ← صورت تمرین‌ها
+├── project.md          ← توضیح پروژه‌ی این قسمت
+└── project/            ← پروژه‌ی Vite (کد مثال‌ها، تمرین‌ها، پاسخ‌ها)
+    └── src/
+        ├── examples/       ← مثال‌ها
+        ├── exercises/      ← فایل‌های شروع تمرین‌ها
+        ├── solutions/      ← پاسخ‌ها (بعد از تلاش خودت ببین!)
+        └── mini-project/   ← پروژه‌ی این قسمت
 ```
 
 > **کد کامل این قسمت** (مثال‌ها، تمرین‌ها و پاسخ‌ها) در مخزن گیت‌هاب دوره است: [github.com/mating79/react-course](https://github.com/mating79/react-course)
 
-برای اجرای هر قسمت:
+برای اجرای قسمت اول:
 
 ```bash
 git clone https://github.com/mating79/react-course.git
-cd react-course/session-01/project
+cd react-course/project
 npm install
 npm run dev
 ```
@@ -205,6 +203,14 @@ document.getElementById('plus').addEventListener('click', () => {
 همین شمارنده با React (**روش Declarative**؛ یعنی «توصیف کن چه شکلی باشد»):
 
 ```jsx
+import { useState } from 'react'
+
+function messageFor(count) {
+  if (count === 0) return 'No clicks yet'
+  if (count <= 5) return 'Keep going!'
+  return 'Great! More than 5 clicks 🎉'
+}
+
 function Counter() {
   const [count, setCount] = useState(0)
 
@@ -612,13 +618,13 @@ return (
 <br />
 ```
 
-**۳. `class` نه، `className`:** چون `class` در جاوااسکریپت کلمه‌ی رزرو است.
+**۳. از `className` استفاده کن:** React برای تنظیم کلاس CSS از پراپ `className` استفاده می‌کند و آن را به اتریبیوت `class` در HTML تبدیل می‌کند.
 
 ```jsx
 <div className="box">...</div>
 ```
 
-**۴. اتریبیوت‌ها camelCase:** `tabindex` ← `tabIndex`، `for` ← `htmlFor`، `onclick` ← `onClick`.
+**۴. بیشتر اتریبیوت‌ها camelCase هستند:** `tabindex` ← `tabIndex`، `for` ← `htmlFor`، `onclick` ← `onClick`. ویژگی‌های `aria-*` و `data-*` به همان شکل HTML نوشته می‌شوند.
 
 **۵. کامنت داخل JSX:**
 
@@ -673,7 +679,7 @@ createElement('h1', { className: 'title' }, 'Hello')
 | قانون JSX | دلیلش |
 |---|---|
 | فقط یک ریشه | تابع فقط **یک مقدار** برمی‌گرداند؛ دو عنصر یعنی دو مقدار |
-| `className` به‌جای `class` | اتریبیوت‌ها به یک **آبجکت جاوااسکریپت** تبدیل می‌شوند و `class` کلمه‌ی رزرو است |
+| `className` به‌جای `class` | React از نام پراپ `className` (هم‌نام با ویژگی DOM) برای تنظیم کلاس HTML استفاده می‌کند |
 | اسم کامپوننت با حرف بزرگ | `<Greeting />` یعنی «متغیری به اسم Greeting» و `<greeting />` یعنی «تگ HTML به اسم greeting» (یک **رشته**) |
 | آکولاد `{ }` برای عبارت | چیزی که داخل آن می‌گذاریم یک **آرگومان تابع** می‌شود و فقط عبارت (expression) می‌تواند آرگومان باشد، نه دستور (statement) |
 | تگ‌ها باید بسته شوند | در غیر این صورت معلوم نیست آرگومان‌های تابع کجا تمام می‌شوند |
@@ -733,11 +739,11 @@ export default function App() {
 }
 ```
 
-> **«خالص بودن» (Purity):** کامپوننت باید مثل یک **فرمول ریاضی** باشد: ورودی یکسان، خروجی یکسان. کارهایی مثل `new Date()` یا `Math.random()` در بدنه‌ی رندر، خروجی را ناپایدار می‌کنند. ابزار lint پروژه هم همین را هشدار می‌دهد. قسمت ۳ این بحث را باز می‌کنیم.
+> **«خالص بودن» (Purity):** کامپوننت باید مثل یک **فرمول ریاضی** باشد: ورودی یکسان، خروجی یکسان. کارهایی مثل `new Date()` یا `Math.random()` در بدنه‌ی رندر، خروجی را ناپایدار می‌کنند. قسمت ۳ این بحث را باز می‌کنیم.
 
 ### محدودیت: همه‌ی کپی‌ها مثل هم‌اند
 
-وقتی یک کامپوننت را سه بار استفاده کنیم، سه کپی **دقیقاً یکسان** می‌گیریم. اگر بخواهیم هر کارت اسم و امتیاز خودش را داشته باشد چه؟ جواب: **props**، موضوع قسمت بعد. 🎯
+وقتی یک کامپوننت را سه بار استفاده کنیم، سه کپی **دقیقاً یکسان** می‌گیریم. اگر بخواهیم هر کارت اسم و امتیاز خودش را داشته باشد چه؟ جواب: **props**، موضوع قسمت ۳. 🎯
 
 ---
 
@@ -805,7 +811,7 @@ import { Title, Note } from './parts.jsx'
 
 | اشتباه | خطا یا نشانه | درست |
 |---|---|---|
-| `<div class="box">` | هشدار در کنسول؛ استایل اعمال نمی‌شود | `<div className="box">` |
+| `<div class="box">` | هشدار در کنسول | `<div className="box">` |
 | `<img src="a.png">` | خطای Syntax (تگ بسته نشده) | `<img src="a.png" />` |
 | دو عنصر کنار هم بدون ریشه | «Adjacent JSX elements must be wrapped» | داخل `<> ... </>` |
 | `function card() {...}` | کامپوننت ساخته نمی‌شود؛ اشتباهاً تگ HTML فرض می‌شود | `function Card() {...}` |
@@ -822,7 +828,7 @@ import { Title, Note } from './parts.jsx'
 
 ## ۱۴. تمرین‌ها و پروژه‌ی این قسمت
 
-کد کامل این قسمت (مثال‌ها، تمرین‌ها و پاسخ‌ها) در پوشه‌ی `session-01/project` از [مخزن گیت‌هاب دوره](https://github.com/mating79/react-course) است. با `npm run dev` اجرا کن و از صفحه‌ی فهرست شروع کن. مثال‌های ۱۰ (JSX زیر کاپوت) و ۱۱ (استایل‌دهی) را هم حتماً ببین.
+کد کامل این قسمت (مثال‌ها، تمرین‌ها و پاسخ‌ها) در پوشه‌ی `project` از [مخزن گیت‌هاب دوره](https://github.com/mating79/react-course) است. با `npm run dev` اجرا کن و از صفحه‌ی فهرست شروع کن. مثال‌های ۱۰ (JSX زیر کاپوت) و ۱۱ (استایل‌دهی) را هم حتماً ببین.
 
 ### تمرین‌ها
 
@@ -893,7 +899,7 @@ function App() {
 - الف) `import Title from './parts.jsx'`
 - ب) `import { Title } from './parts.jsx'`
 
-**۹.** چرا نوشتن `new Date()` در بدنه‌ی یک کامپوننت هشدار می‌دهد؟
+**۹.** چرا استفاده از `new Date()` برای محاسبه‌ی خروجی یک کامپوننت می‌تواند مشکل‌ساز باشد؟
 
 **۱۰.** یک CSS Module به اسم `Card.module.css` دارای کلاس `.card` است. چطور از آن استفاده می‌کنیم؟
 
@@ -909,7 +915,7 @@ function App() {
 
 **۵)** دو عنصر ریشه. باید هر دو را داخل یک عنصر یا Fragment (`<> ... </>`) گذاشت.
 
-**۶)** چون JSX در نهایت به جاوااسکریپت تبدیل می‌شود و `class` در جاوااسکریپت کلمه‌ی رزرو است. اتریبیوت `className` همین مشکل را حل می‌کند.
+**۶)** چون React پراپ `className` را برای تنظیم کلاس CSS تعریف کرده و آن را به اتریبیوت `class` در HTML تبدیل می‌کند.
 
 **۷)** الف و ج. آکولاد فقط **عبارت** (expression) قبول می‌کند؛ `if` و `for` دستورند.
 
